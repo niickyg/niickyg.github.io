@@ -55,10 +55,11 @@
       </g>
       <circle cx="360" cy="260" r="3" fill="#e0a458" fill-opacity="0.45"/>
     </svg>
+    <div class="topo-live" aria-hidden="true"></div>
 
     <div class="container">
       <div class="hero-inner">
-        <p class="eyebrow reveal in">Park City, Utah <span class="tick">·</span> 40.65° N / 111.50° W <span class="tick">·</span> Elev. 7,000 ft</p>
+        <p class="eyebrow reveal in">Park City, Utah <span class="tick">·</span> 40.65° N / 111.50° W <span class="tick">·</span> <span data-season-text data-summer="Sealing season" data-winter="Delivery season">Elev. 7,000 ft</span></p>
         <h1 class="hero-name reveal in reveal-d1">Nicholas<br><em>Guerriero</em></h1>
         <p class="hero-lede reveal in reveal-d2">I run a concrete-sealing company through the summer, lead a ski delivery team through the winter, and build software in the hours between.</p>
         <div class="hero-actions reveal in reveal-d3">
@@ -79,6 +80,18 @@
     </div>
 
     <a href="#work" class="scroll-cue">Scroll</a>
+  </section>
+
+  <!-- FIELD DATA -->
+  <section id="field-data-block" aria-label="Live trading data">
+    <div class="container">
+      <div class="fd-head reveal">
+        <span class="live-dot" aria-hidden="true"></span>
+        <p class="eyebrow">Field data <span class="tick">·</span> straight from the trading system</p>
+      </div>
+      <div id="field-data" class="fd-grid reveal"></div>
+      <p class="fd-note reveal">Not a highlight reel — this renders whatever the system did, including nothing. <a href="trading.html">The full ledger &rarr;</a></p>
+    </div>
   </section>
 
   <!-- WORK -->

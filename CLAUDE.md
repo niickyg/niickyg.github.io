@@ -4,7 +4,15 @@
 Personal site for Nicholas Guerriero — Park City, Utah. Showcases his businesses (Mountain West Surface, Ski Butlers), side projects (automated trading, call automation, homelab), writing, and contact info. Hosted on GitHub Pages with custom domain (`nickguerriero.com`).
 
 ## Design
-"Alpine editorial" — dark alpine palette (#0b0e13 bg, #e0a458 alpenglow accent), Fraunces (display serif) + Inter (body) + JetBrains Mono (labels/data), topographic contour and ridgeline SVG motifs, coordinates/elevation as recurring details. Voice: confident but modest; no buzzwords, no fake stats.
+"Alpine editorial" — dark alpine palette (#0b0e13 bg, #e0a458 alpenglow accent), Fraunces (display serif) + Inter (body) + JetBrains Mono (labels/data), topographic contour and ridgeline motifs, coordinates/elevation as recurring details. Voice: modest on the surface, deep underneath; no buzzwords, no fake stats — the real numbers render even when they're bad.
+
+V2 interactive layer (all hand-rolled in `site.js`, no libraries):
+- **Seasons** — `data-season` on `<html>`: summer (amber) / winter (glacial blue, `#8ec4e6`). Toggle injected into the nav on every page; defaults by month (Nov–Apr winter); persisted in localStorage (`ng-season`). `[data-season-text]` elements swap copy per season.
+- **Living topography** — hero contours are marching-squares isolines over animated value noise on a `<canvas>` (`.topo-live`); they drift and bend around the cursor. Static SVG remains as the reduced-motion/no-JS fallback.
+- **Elevation HUD** — fixed bottom-left readout climbs 7,000→9,000 ft with scroll ("top of the page" at the summit). Desktop only, reduced-motion off.
+- **Field data** — homepage strip fetches `trading-data.json` and renders account/P&L/trades/win-rate as-is (hidden if fetch fails).
+- **Timeline** — about page "The long way here" (2020 hello-world → present), draw-in animation.
+- **Print résumé** — printing about.html emits a clean one-page light résumé (`.resume-print` + `@media print`).
 
 ## Stack
 - Static HTML/CSS/JS — no build step, no framework, no trackers

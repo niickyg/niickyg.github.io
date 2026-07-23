@@ -946,3 +946,325 @@ a.channel:hover .channel-cta { color: var(--ember); }
   .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ============================================================
+   V2 — SEASONS, LIVING TOPO, FIELD DATA, TIMELINE, RESUME PRINT
+   ============================================================ */
+
+/* ---------- WINTER ---------- */
+
+html[data-season="winter"] {
+  --bg: #0a0f16;
+  --bg-raised: #0f1620;
+  --bg-panel: #111a26;
+  --border: #1c2735;
+  --border-strong: #293748;
+  --ember: #8ec4e6;          /* glacial light */
+  --ember-dim: rgba(142, 196, 230, 0.35);
+  --ember-faint: rgba(142, 196, 230, 0.08);
+}
+
+html.season-anim, html.season-anim body,
+html.season-anim .nav, html.season-anim .panel,
+html.season-anim .btn, html.season-anim .btn-solid,
+html.season-anim .fact, html.season-anim .stat-card,
+html.season-anim .chart-container,
+html.season-anim a, html.season-anim span, html.season-anim p,
+html.season-anim h1, html.season-anim h2, html.season-anim h3,
+html.season-anim div, html.season-anim dt, html.season-anim dd,
+html.season-anim li {
+  transition: color 0.7s ease, background-color 0.7s ease,
+    border-color 0.7s ease, fill 0.7s ease, stroke 0.7s ease !important;
+}
+
+/* ---------- SEASON TOGGLE ---------- */
+
+.season-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: border-color 0.3s ease, color 0.3s ease;
+  margin-left: 18px;
+}
+
+.season-toggle:hover { border-color: var(--ember); color: var(--ink); }
+
+.season-toggle .st-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ember);
+  box-shadow: 0 0 8px var(--ember-dim);
+}
+
+@media (max-width: 860px) {
+  .season-toggle { margin-left: auto; margin-right: 14px; }
+}
+
+/* ---------- ELEVATION HUD ---------- */
+
+.hud-elev {
+  position: fixed;
+  bottom: 20px;
+  left: 24px;
+  z-index: 90;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: var(--dim);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+
+.hud-elev.show { opacity: 1; transform: none; }
+
+/* ---------- LIVING TOPO CANVAS ---------- */
+
+.topo-live {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.topo-live canvas { display: block; }
+
+/* ---------- FIELD DATA (home) ---------- */
+
+#field-data-block { padding: 96px 0 0; display: none; }
+#field-data-block.loaded { display: block; }
+
+.fd-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.fd-head .live-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green);
+  align-self: center;
+  animation: fd-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes fd-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.fd-head .eyebrow { margin: 0; }
+
+.fd-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.fd-item {
+  padding: 26px 24px;
+  background: var(--bg-raised);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fd-item:last-child { border-right: none; }
+
+.fd-value {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.fd-value.up { color: var(--green); }
+.fd-value.down { color: var(--red); }
+
+.fd-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.fd-note {
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--dim);
+}
+
+.fd-note a { color: var(--ember); text-decoration: none; border-bottom: 1px solid var(--ember-dim); }
+
+@media (max-width: 860px) {
+  .fd-grid { grid-template-columns: 1fr 1fr; }
+  .fd-item { border-bottom: 1px solid var(--border); }
+  .fd-item:nth-child(2n) { border-right: none; }
+  .fd-item:last-child { border-bottom: none; }
+}
+
+/* ---------- TIMELINE (about) ---------- */
+
+.tl {
+  position: relative;
+  margin-top: 8px;
+  padding-left: 30px;
+}
+
+.tl::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--border-strong);
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tl.drawn::before { transform: scaleY(1); }
+
+.tl-item {
+  position: relative;
+  padding: 22px 0;
+}
+
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -34px;
+  top: 32px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--ember);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.tl.drawn .tl-item::before { opacity: 1; }
+
+.tl.drawn .tl-item:nth-child(1)::before { transition-delay: 0.15s; }
+.tl.drawn .tl-item:nth-child(2)::before { transition-delay: 0.45s; }
+.tl.drawn .tl-item:nth-child(3)::before { transition-delay: 0.75s; }
+.tl.drawn .tl-item:nth-child(4)::before { transition-delay: 1.05s; }
+.tl.drawn .tl-item:nth-child(5)::before { transition-delay: 1.35s; }
+
+.tl-year {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  color: var(--ember);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.tl-title {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.tl-item p {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 560px;
+  margin: 0;
+}
+
+.tl-item p em { color: var(--dim); font-style: italic; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tl::before { transform: scaleY(1); }
+  .tl-item::before { opacity: 1 !important; }
+}
+
+/* ---------- PRINT: about.html leaves as a one-page résumé ---------- */
+
+.resume-print { display: none; }
+
+@media print {
+  body { background: #fff; color: #111; font-size: 12px; }
+  body::after { display: none; }
+  .nav, .page-hero, .block, .footer, .hud-elev, .season-toggle { display: none !important; }
+
+  .resume-print {
+    display: block;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #111;
+    max-width: 7in;
+    margin: 0 auto;
+    padding: 0.2in 0;
+  }
+
+  .resume-print h1 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+
+  .resume-print .rp-contact {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+    color: #444;
+    margin-bottom: 18px;
+  }
+
+  .resume-print h2 {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #666;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 4px;
+    margin: 16px 0 8px;
+  }
+
+  .resume-print .rp-role { margin-bottom: 10px; }
+
+  .resume-print .rp-role strong { font-size: 13px; font-weight: 600; }
+
+  .resume-print .rp-role .rp-dates {
+    float: right;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 9.5px;
+    color: #666;
+  }
+
+  .resume-print .rp-role p { font-size: 11px; color: #333; margin: 3px 0 0; line-height: 1.5; }
+
+  .resume-print ul { margin: 4px 0 0 16px; }
+  .resume-print li { font-size: 11px; color: #333; line-height: 1.55; margin-bottom: 3px; }
+
+  .resume-print .rp-foot {
+    margin-top: 18px;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 8.5px;
+    color: #999;
+  }
+}
