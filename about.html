@@ -1,187 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About - Nicholas Guerriero</title>
-  <link rel="icon" type="image/svg+xml" href="logo.svg">
-  <link rel="stylesheet" href="style_updated.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Tesoro-inspired Typography: Space Grotesk + Outfit -->
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <!-- GSAP with ScrollTrigger -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Nicholas Guerriero</title>
+  <meta name="description" content="Nick Guerriero lives in Park City, Utah — running Mountain West Surface in the summer, leading ski delivery teams in the winter, and building software after hours.">
+  <meta property="og:title" content="About — Nicholas Guerriero">
+  <meta property="og:description" content="Concrete in the summer. Skis in the winter. Code in between.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nickguerriero.com/about.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Subtle Liquid Canvas Background -->
-  <canvas id="liquid-canvas" aria-hidden="true"></canvas>
 
-  <!-- Navigation -->
-  <nav class="navbar" role="navigation" aria-label="Main navigation">
-    <div class="nav-container">
-      <a href="index.html" class="nav-logo">
-        <img src="logo.svg" alt="Nicholas Guerriero" class="logo-image">
-      </a>
-      <ul class="nav-menu" role="menubar">
-        <li role="none"><a href="index.html" class="nav-link" role="menuitem">Home</a></li>
-        <li role="none"><a href="about.html" class="nav-link active" role="menuitem">About</a></li>
-        <li role="none"><a href="projects.html" class="nav-link" role="menuitem">Projects</a></li>
-        <li role="none"><a href="homelab.html" class="nav-link" role="menuitem">Homelab</a></li>
-        <li role="none"><a href="blog.html" class="nav-link" role="menuitem">Blog</a></li>
-        <li role="none"><a href="contact.html" class="nav-link" role="menuitem">Contact</a></li>
-        <li role="none">
-          <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light theme" role="menuitem">
-            <i class="fas fa-moon" id="theme-icon"></i>
-          </button>
-        </li>
-      </ul>
-      <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
-        <span></span>
-        <span></span>
-        <span></span>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">NG<span class="dot">.</span></a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="homelab.html">Homelab</a></li>
+          <li><a href="blog.html">Notes</a></li>
+          <li><a href="trading.html">Trading</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
       </button>
     </div>
-  </nav>
+  </header>
 
-  <!-- Hero Section for About Page -->
-  <section class="page-hero-tesoro">
-    <div class="page-hero-content">
-      <h1 class="page-mega-title">About Me</h1>
-      <p class="page-hero-subtitle">Building, leading, and innovating in Utah's mountain communities</p>
+  <section class="page-hero">
+    <svg class="topo" viewBox="0 0 720 520" fill="none" aria-hidden="true">
+      <defs>
+        <path id="contour" d="M360 42 C470 30 588 88 622 188 C656 288 606 398 494 448 C382 498 234 490 154 412 C74 334 82 192 162 112 C232 42 268 52 360 42 Z"/>
+      </defs>
+      <g stroke="#e0a458" stroke-opacity="0.09" stroke-width="1">
+        <use href="#contour"/>
+        <use href="#contour" transform="translate(360 260) scale(0.84) translate(-360 -260)"/>
+        <use href="#contour" transform="translate(360 260) scale(0.68) translate(-360 -260)"/>
+      </g>
+      <g stroke="#eae6dd" stroke-opacity="0.05" stroke-width="1">
+        <use href="#contour" transform="translate(360 260) scale(0.52) translate(-360 -260)"/>
+        <use href="#contour" transform="translate(360 260) scale(0.37) translate(-360 -260)"/>
+      </g>
+    </svg>
+    <div class="container">
+      <p class="eyebrow"><span class="tick">/</span> About</p>
+      <h1 class="page-title">The short <em style="font-style:italic;color:var(--ember)">version</em></h1>
+      <p class="page-lede">Concrete in the summer. Skis in the winter. Code in between.</p>
     </div>
   </section>
 
-  <!-- About Section 1: Introduction with Geometric Image Left -->
-  <section class="tesoro-section">
-    <div class="tesoro-container">
-      <div class="tesoro-row">
-        <div class="tesoro-image-col">
-          <div class="geometric-image-wrapper clip-octagon-image">
-            <div class="geometric-image-placeholder geometric-image-large">
-              <i class="fas fa-user"></i>
-            </div>
-          </div>
-        </div>
-        <div class="tesoro-text-col">
-          <h2 class="tesoro-heading">The Journey</h2>
-          <p class="tesoro-body">Hey there! I'm Nicholas, a passionate team lead at Ski Butlers Park City and founder of Mountain West Surface, an exterior cleaning and protection company serving Utah's mountain communities.</p>
-          <p class="tesoro-body">I thrive on solving complex problems, building efficient systems, and leading talented teams to achieve amazing results. Whether it's developing AI-powered automation tools or growing a service business, I'm dedicated to creating solutions that make a real impact.</p>
-        </div>
+  <section class="block" style="padding-top: 40px">
+    <div class="container">
+      <div class="prose reveal">
+        <p class="lead">I'm Nick. I live in Park City, Utah, where I run Mountain West Surface — a concrete-sealing company I started in 2023 — and lead winter delivery teams at Ski Butlers, where I've worked since 2021.</p>
+
+        <p>Mountain West Surface began as a side project while I was working full-time: service calls in the evenings, invoices at night, and a growing conviction that mountain-town properties deserved better exterior care than they were getting. Rather than trying to out-hustle the workload, I built systems — automated scheduling, invoicing, and customer follow-up — and let the quality of the work do the marketing. The business has grown entirely on referrals, and it's still growing that way.</p>
+
+        <p>Running a business and leading a team at the same time turned out to be less of a conflict than it sounds. Each job made me better at the other — more empathetic about resource constraints, more practical about what actually moves the needle, and more allergic to complexity that doesn't earn its keep.</p>
+
+        <div class="pull">Systems over hustle. Quality over quantity. Build things that last.</div>
+
+        <p>After hours, I build software. The most visible piece is a set of <a href="trading.html">automated trading systems</a> whose every trade — good, bad, and boring — is published live on this site. There's also an <a href="https://github.com/niickyg/goto-automation" target="_blank" rel="noopener noreferrer">AI call-automation pipeline</a> running in production, and a <a href="homelab.html">homelab</a> that handles streaming, storage, and whatever I'm curious about that month.</p>
+
+        <p>Off the clock it's the usual Park City rotation: skiing, mountain biking, golf, and friends. Living at 7,000 feet is most of the reason I'm here; the rest of this site is what I do with it.</p>
       </div>
     </div>
   </section>
 
-  <!-- About Section 2: Philosophy with Geometric Image Right -->
-  <section class="tesoro-section tesoro-section-alt">
-    <div class="tesoro-container">
-      <div class="tesoro-row tesoro-row-reverse">
-        <div class="tesoro-image-col">
-          <div class="geometric-image-wrapper clip-hexagon-image">
-            <div class="geometric-image-placeholder geometric-image-large">
-              <i class="fas fa-mountain"></i>
-            </div>
-          </div>
+  <section class="block" style="padding-top: 0">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-num">/</span>
+        <h2 class="section-title">At a glance</h2>
+      </div>
+      <dl class="mono-list reveal">
+        <div class="mono-item">
+          <dt>Summer</dt>
+          <dd>Sealing season — Mountain West Surface</dd>
         </div>
-        <div class="tesoro-text-col">
-          <h2 class="tesoro-heading">Philosophy</h2>
-          <p class="tesoro-body">Living in the mountains has taught me that the best solutions come from understanding the terrain. I approach every challenge with patience, adaptability, and a commitment to excellence.</p>
-          <p class="tesoro-body">The intersection of business, technology, and sustainability drives everything I do. I believe in building things that last - whether that's a business, a team, or a piece of software.</p>
+        <div class="mono-item">
+          <dt>Winter</dt>
+          <dd>Delivery operations — Ski Butlers</dd>
         </div>
+        <div class="mono-item">
+          <dt>After hours</dt>
+          <dd>Trading systems, call automation, the homelab</dd>
+        </div>
+        <div class="mono-item">
+          <dt>Off the clock</dt>
+          <dd>Skiing, mountain biking, golf</dd>
+        </div>
+        <div class="mono-item">
+          <dt>Home base</dt>
+          <dd>Park City, Utah — 7,000 ft</dd>
+        </div>
+      </dl>
+      <div class="btn-group reveal" style="margin-top: 48px">
+        <a href="projects.html" class="btn btn-solid">See the projects</a>
+        <a href="contact.html" class="btn">Get in touch</a>
       </div>
     </div>
   </section>
 
-  <!-- Skills Section -->
-  <section class="tesoro-section">
-    <div class="tesoro-container">
-      <h2 class="tesoro-section-title">Core Strengths</h2>
-
-      <div class="tesoro-skills-grid">
-        <div class="tesoro-skill-card clip-skill-octagon">
-          <div class="skill-icon-wrapper">
-            <i class="fas fa-briefcase"></i>
-          </div>
-          <h3>Entrepreneurship</h3>
-          <p>Founded Mountain West Surface</p>
-        </div>
-
-        <div class="tesoro-skill-card clip-skill-hexagon">
-          <div class="skill-icon-wrapper">
-            <i class="fas fa-users"></i>
-          </div>
-          <h3>Leadership</h3>
-          <p>Team management & mentoring</p>
-        </div>
-
-        <div class="tesoro-skill-card clip-skill-diamond">
-          <div class="skill-icon-wrapper">
-            <i class="fas fa-leaf"></i>
-          </div>
-          <h3>Sustainability</h3>
-          <p>Environmental stewardship</p>
-        </div>
-
-        <div class="tesoro-skill-card clip-skill-octagon">
-          <div class="skill-icon-wrapper">
-            <i class="fas fa-lightbulb"></i>
-          </div>
-          <h3>Innovation</h3>
-          <p>Creative problem solving</p>
-        </div>
-
-        <div class="tesoro-skill-card clip-skill-hexagon">
-          <div class="skill-icon-wrapper">
-            <i class="fas fa-chart-line"></i>
-          </div>
-          <h3>Strategy</h3>
-          <p>Planning & execution</p>
-        </div>
-
-        <div class="tesoro-skill-card clip-skill-diamond">
-          <div class="skill-icon-wrapper">
-            <i class="fas fa-code"></i>
-          </div>
-          <h3>Development</h3>
-          <p>Full-stack & automation</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Current Focus Section with Geometric Image Left -->
-  <section class="tesoro-section tesoro-section-alt">
-    <div class="tesoro-container">
-      <div class="tesoro-row">
-        <div class="tesoro-image-col">
-          <div class="geometric-image-wrapper clip-diamond-image">
-            <div class="geometric-image-placeholder geometric-image-large">
-              <i class="fas fa-rocket"></i>
-            </div>
-          </div>
-        </div>
-        <div class="tesoro-text-col">
-          <h2 class="tesoro-heading">Current Focus</h2>
-          <p class="tesoro-body">Right now, I'm focused on scaling Mountain West Surface, leading teams at Ski Butlers during the ski season, and building automation tools that improve operational efficiency.</p>
-          <p class="tesoro-body">On the tech side, I'm exploring AI integration, developing trading algorithms, and maintaining my homelab infrastructure for continuous learning and experimentation.</p>
-          <a href="projects.html" class="tesoro-link">See What I'm Building <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer-tesoro">
-    <div class="footer-tesoro-content">
-      <p class="footer-copyright">&copy; <span id="year"></span> Nicholas Guerriero</p>
-      <div class="footer-social-links">
-        <a href="https://www.linkedin.com/in/nickguerriero/" target="_blank" aria-label="LinkedIn" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-        <a href="https://github.com/niickyg" target="_blank" aria-label="GitHub" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i></a>
-        <a href="mailto:me@nickguerriero.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span data-year>2026</span> Nicholas Guerriero</p>
+      <p class="coords">40.65° N <span class="tick">/</span> 111.50° W <span class="tick">/</span> ELEV 7,000 FT</p>
+      <div class="footer-links">
+        <a href="mailto:nick@mountainwestsurface.com">Email</a>
+        <a href="https://www.linkedin.com/in/nicholas-guerriero-b33a04117" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/niickyg" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>

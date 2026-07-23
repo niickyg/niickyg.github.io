@@ -3,324 +3,275 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Automated Trading - Nicholas Guerriero</title>
-  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <title>Automated Trading — Nicholas Guerriero</title>
+  <meta name="description" content="Live, unedited results from Nicholas Guerriero's automated trading systems — every trade published, wins and losses alike.">
+  <meta property="og:title" content="Automated Trading — Nicholas Guerriero">
+  <meta property="og:description" content="Live, unedited results from an automated trading system. Every trade published — wins and losses alike.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nickguerriero.com/trading.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --black: #000000;
-      --white: #FFFFFF;
-      --gray: #666666;
-      --light-gray: #E5E5E5;
-      --accent: #00FF00;
-      --red: #FF3333;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: var(--white);
-      color: var(--black);
-      line-height: 1.6;
-      font-size: 16px;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    h1, h2, h3 {
-      font-weight: 900;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-    }
-
-    p { font-size: 18px; line-height: 1.7; color: var(--gray); }
-
-    ::selection { background: var(--accent); color: var(--black); }
-    a, button { cursor: pointer; }
-
-    /* HEADER */
-    .page-header {
-      background: var(--black);
-      color: var(--white);
-      padding: 80px 0 60px;
-      border-bottom: 2px solid var(--black);
-    }
-
-    .header-top {
+    /* trading-specific */
+    .meta-strip {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 24px;
-    }
-
-    .page-title {
-      font-size: clamp(36px, 6vw, 72px);
-      text-transform: uppercase;
-    }
-
-    .back-link {
-      color: var(--white);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      border: 2px solid var(--white);
-      padding: 12px 24px;
-      transition: all 0.2s;
-    }
-
-    .back-link:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--black);
-    }
-
-    .header-meta {
-      display: flex;
-      gap: 24px;
       align-items: center;
+      gap: 18px;
       flex-wrap: wrap;
+      margin-top: 26px;
     }
 
     .updated-text {
-      font-size: 14px;
-      color: var(--gray);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      color: var(--dim);
     }
 
     .status-badge {
-      display: inline-block;
-      padding: 4px 12px;
-      font-size: 12px;
-      font-weight: 700;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      border: 2px solid;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      color: var(--dim);
     }
 
     .status-open {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: rgba(111, 191, 138, 0.5);
+      color: var(--green);
     }
 
-    .status-closed {
-      border-color: var(--gray);
-      color: var(--gray);
-    }
+    .trading-section { padding: 70px 0; }
 
-    /* SECTIONS */
-    section {
-      padding: 80px 0;
-      border-bottom: 2px solid var(--black);
-    }
+    .trading-section .section-head { margin-bottom: 40px; }
 
-    .section-title {
-      font-size: clamp(24px, 4vw, 36px);
-      margin-bottom: 32px;
-      text-transform: uppercase;
-    }
-
-    /* STATS GRID */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
     }
 
     .stat-card {
-      border: 2px solid var(--black);
-      padding: 32px;
-      text-align: center;
-      transition: all 0.2s;
+      padding: 34px 28px;
+      background: var(--bg-raised);
+      border-right: 1px solid var(--border);
     }
 
-    .stat-card:hover {
-      background: var(--black);
-      color: var(--white);
-    }
-
-    .stat-card:hover .stat-card-label {
-      color: var(--light-gray);
-    }
+    .stat-card:last-child { border-right: none; }
 
     .stat-card-value {
-      font-size: 48px;
-      font-weight: 900;
-      line-height: 1;
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
       margin-bottom: 8px;
     }
 
     .stat-card-label {
-      font-size: 12px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      font-weight: 700;
-      color: var(--gray);
+      color: var(--dim);
     }
 
-    .pnl-positive { color: var(--accent); }
+    @media (max-width: 860px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat-card:nth-child(2) { border-right: none; }
+      .stat-card:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+      .stat-card { padding: 24px 20px; }
+      .stat-card-value { font-size: 28px; }
+    }
+
+    .pnl-positive { color: var(--green); }
     .pnl-negative { color: var(--red); }
 
-    /* TABLES */
-    .table-wrap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
     th {
       text-align: left;
-      padding: 16px 12px;
-      font-size: 11px;
+      padding: 14px 12px;
+      font-family: var(--mono);
+      font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      font-weight: 700;
-      border-bottom: 2px solid var(--black);
+      letter-spacing: 0.16em;
+      font-weight: 500;
+      color: var(--dim);
+      border-bottom: 1px solid var(--border-strong);
       white-space: nowrap;
     }
 
     td {
       padding: 14px 12px;
-      border-bottom: 1px solid var(--light-gray);
+      border-bottom: 1px solid var(--border);
       white-space: nowrap;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12.5px;
     }
 
-    tr:hover td {
-      background: #f5f5f5;
-    }
+    td strong { color: var(--ink); font-weight: 500; }
 
-    .direction-long {
-      color: var(--accent);
-      font-weight: 700;
-    }
+    tr:hover td { background: var(--ember-faint); }
 
-    .direction-short {
-      color: var(--red);
-      font-weight: 700;
-    }
+    .direction-long { color: var(--green); font-weight: 500; }
+    .direction-short { color: var(--red); font-weight: 500; }
 
     .tag {
       display: inline-block;
-      padding: 2px 8px;
-      font-size: 11px;
-      font-weight: 700;
+      padding: 3px 10px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border: 1px solid;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      color: var(--dim);
     }
 
-    /* EQUITY CHART */
     .chart-container {
-      border: 2px solid var(--black);
-      padding: 24px;
-      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      background: var(--bg-raised);
     }
 
-    .chart-svg {
-      width: 100%;
-      height: 200px;
-    }
+    .chart-svg { width: 100%; height: 220px; }
 
-    /* EMPTY STATE */
-    .empty-state {
-      padding: 48px;
-      text-align: center;
-      border: 2px solid var(--light-gray);
-      color: var(--gray);
-      font-size: 14px;
-      text-transform: uppercase;
+    .chart-range {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
       letter-spacing: 0.05em;
     }
 
-    /* FOOTER */
-    .page-footer {
-      padding: 40px 0;
+    .empty-state, .loading {
+      padding: 80px 24px;
       text-align: center;
-      background: var(--black);
-      color: var(--white);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--dim);
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin: 70px auto;
+      max-width: 1120px;
     }
 
-    .page-footer p { color: var(--gray); font-size: 14px; }
+    .loading { border: none; margin-top: 40px; }
+
+    .signals-strip {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+      padding: 30px 0;
+    }
+
+    .signals-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .signals-value {
+      font-family: var(--serif);
+      font-size: 44px;
+      font-weight: 500;
+      color: var(--ember);
+      line-height: 1;
+    }
 
     .disclaimer {
-      font-size: 11px;
-      color: var(--gray);
-      margin-top: 8px;
+      font-size: 10px !important;
       font-style: italic;
-    }
-
-    /* RESPONSIVE */
-    @media (max-width: 768px) {
-      .container { padding: 0 16px; }
-      section { padding: 60px 0; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .stat-card-value { font-size: 32px; }
-      .stat-card { padding: 20px; }
-      .header-top { flex-direction: column; gap: 16px; }
-      .back-link { align-self: flex-start; }
-    }
-
-    @media (max-width: 480px) {
-      .stats-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; transition: none !important; }
-    }
-
-    /* LOADING */
-    .loading {
-      text-align: center;
-      padding: 120px 0;
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      font-weight: 700;
-      color: var(--gray);
     }
   </style>
 </head>
 <body>
 
-  <header class="page-header">
-    <div class="container">
-      <div class="header-top">
-        <h1 class="page-title">Automated Trading</h1>
-        <a href="index.html" class="back-link">&larr; Back</a>
-      </div>
-      <div class="header-meta">
-        <span class="updated-text" id="updated-text">Loading...</span>
-        <span class="status-badge status-closed" id="market-badge">--</span>
-      </div>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">NG<span class="dot">.</span></a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="homelab.html">Homelab</a></li>
+          <li><a href="blog.html">Notes</a></li>
+          <li><a href="trading.html" class="active">Trading</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 
+  <section class="page-hero">
+    <svg class="topo" viewBox="0 0 720 520" fill="none" aria-hidden="true">
+      <defs>
+        <path id="contour" d="M360 42 C470 30 588 88 622 188 C656 288 606 398 494 448 C382 498 234 490 154 412 C74 334 82 192 162 112 C232 42 268 52 360 42 Z"/>
+      </defs>
+      <g stroke="#e0a458" stroke-opacity="0.09" stroke-width="1">
+        <use href="#contour"/>
+        <use href="#contour" transform="translate(360 260) scale(0.84) translate(-360 -260)"/>
+        <use href="#contour" transform="translate(360 260) scale(0.68) translate(-360 -260)"/>
+      </g>
+      <g stroke="#eae6dd" stroke-opacity="0.05" stroke-width="1">
+        <use href="#contour" transform="translate(360 260) scale(0.52) translate(-360 -260)"/>
+        <use href="#contour" transform="translate(360 260) scale(0.37) translate(-360 -260)"/>
+      </g>
+    </svg>
+    <div class="container">
+      <p class="eyebrow"><span class="tick">/</span> Live System</p>
+      <h1 class="page-title">Automated <em style="font-style:italic;color:var(--ember)">Trading</em></h1>
+      <p class="page-lede">Systems trading a small account on relative-strength signals. Everything the system does is published here, unedited — the wins, the losses, and the flat stretches. Transparency is the point.</p>
+      <div class="meta-strip">
+        <span class="status-badge" id="market-badge">--</span>
+        <span class="updated-text" id="updated-text">Loading&hellip;</span>
+      </div>
+    </div>
+  </section>
+
   <div id="content">
-    <div class="loading">Loading trading data...</div>
+    <div class="loading">Loading trading data&hellip;</div>
   </div>
 
-  <footer class="page-footer">
-    <div class="container">
-      <p>&copy; 2026 Nicholas Guerriero</p>
-      <p class="disclaimer">Not financial advice. Past performance does not guarantee future results.</p>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span data-year>2026</span> Nicholas Guerriero</p>
+      <p class="coords">40.65° N <span class="tick">/</span> 111.50° W <span class="tick">/</span> ELEV 7,000 FT</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="https://github.com/niickyg" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <p class="colophon disclaimer">Not financial advice. Past performance does not guarantee future results.</p>
     </div>
   </footer>
 
+  <script src="site.js"></script>
   <script>
     (function() {
       const $ = s => document.querySelector(s);
@@ -336,12 +287,21 @@
         return Math.floor(diff / 1440) + 'd ago';
       }
 
+      function sectionOpen(num, title) {
+        return `
+          <section class="trading-section">
+            <div class="container">
+              <div class="section-head">
+                <span class="section-num">${num}</span>
+                <h2 class="section-title">${title}</h2>
+              </div>`;
+      }
+
+      const sectionClose = `</div></section>`;
+
       function renderStats(d) {
         const a = d.account;
-        return `
-          <section>
-            <div class="container">
-              <h2 class="section-title">Performance</h2>
+        return sectionOpen('01', 'Performance') + `
               <div class="stats-grid">
                 <div class="stat-card">
                   <div class="stat-card-value">${a.total_trades}</div>
@@ -353,15 +313,13 @@
                 </div>
                 <div class="stat-card">
                   <div class="stat-card-value ${pnlClass(a.total_pnl)}">$${fmt(a.total_pnl)}</div>
-                  <div class="stat-card-label">Total P&L</div>
+                  <div class="stat-card-label">Total P&amp;L</div>
                 </div>
                 <div class="stat-card">
                   <div class="stat-card-value">${a.profit_factor || '--'}</div>
                   <div class="stat-card-label">Profit Factor</div>
                 </div>
-              </div>
-            </div>
-          </section>`;
+              </div>` + sectionClose;
       }
 
       function renderPositions(positions) {
@@ -377,20 +335,15 @@
             <td class="${pnlClass(p.pnl_pct)}">${fmtPct(p.pnl_pct)}</td>
           </tr>`).join('');
 
-        return `
-          <section>
-            <div class="container">
-              <h2 class="section-title">Open Positions</h2>
+        return sectionOpen('02', 'Open Positions') + `
               <div class="table-wrap">
                 <table>
                   <thead>
-                    <tr><th>Symbol</th><th>Side</th><th>Shares</th><th>Entry</th><th>Current</th><th>P&L</th><th>P&L %</th></tr>
+                    <tr><th>Symbol</th><th>Side</th><th>Shares</th><th>Entry</th><th>Current</th><th>P&amp;L</th><th>P&amp;L %</th></tr>
                   </thead>
                   <tbody>${rows}</tbody>
                 </table>
-              </div>
-            </div>
-          </section>`;
+              </div>` + sectionClose;
       }
 
       function renderOptions(options) {
@@ -406,14 +359,11 @@
               <td>${o.contracts}</td>
               <td>$${fmt(o.entry_premium)}</td>
               <td>$${fmt(o.total_premium)}</td>
-              <td style="font-size:12px;white-space:normal;max-width:300px">${legsText}</td>
+              <td style="font-size:11px;white-space:normal;max-width:300px">${legsText}</td>
             </tr>`;
         }).join('');
 
-        return `
-          <section>
-            <div class="container">
-              <h2 class="section-title">Options Positions</h2>
+        return sectionOpen('03', 'Options Positions') + `
               <div class="table-wrap">
                 <table>
                   <thead>
@@ -421,9 +371,7 @@
                   </thead>
                   <tbody>${rows}</tbody>
                 </table>
-              </div>
-            </div>
-          </section>`;
+              </div>` + sectionClose;
       }
 
       function renderRecentTrades(trades) {
@@ -440,20 +388,15 @@
             <td>${t.date || '--'}</td>
           </tr>`).join('');
 
-        return `
-          <section>
-            <div class="container">
-              <h2 class="section-title">Recent Trades</h2>
+        return sectionOpen('05', 'Recent Trades') + `
               <div class="table-wrap">
                 <table>
                   <thead>
-                    <tr><th>Symbol</th><th>Side</th><th>Entry</th><th>Exit</th><th>P&L</th><th>P&L %</th><th>Reason</th><th>Date</th></tr>
+                    <tr><th>Symbol</th><th>Side</th><th>Entry</th><th>Exit</th><th>P&amp;L</th><th>P&amp;L %</th><th>Reason</th><th>Date</th></tr>
                   </thead>
                   <tbody>${rows}</tbody>
                 </table>
-              </div>
-            </div>
-          </section>`;
+              </div>` + sectionClose;
       }
 
       function renderEquityCurve(curve) {
@@ -464,8 +407,8 @@
         const maxVal = Math.max(...values);
         const range = maxVal - minVal || 1;
         const w = 1000;
-        const h = 200;
-        const pad = 4;
+        const h = 220;
+        const pad = 6;
 
         const points = curve.map((c, i) => {
           const x = pad + (i / (curve.length - 1)) * (w - pad * 2);
@@ -479,44 +422,39 @@
         const firstDate = curve[0].date;
         const lastDate = curve[curve.length - 1].date;
 
-        return `
-          <section>
-            <div class="container">
-              <h2 class="section-title">Equity Curve</h2>
+        return sectionOpen('04', 'Equity Curve') + `
               <div class="chart-container">
                 <svg class="chart-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
-                  <polygon points="${areaPoints}" fill="rgba(0,255,0,0.08)" />
-                  <polyline points="${polyline}" fill="none" stroke="#00FF00" stroke-width="3" vector-effect="non-scaling-stroke" />
+                  <polygon points="${areaPoints}" fill="rgba(224,164,88,0.07)" />
+                  <polyline points="${polyline}" fill="none" stroke="#e0a458" stroke-width="2" vector-effect="non-scaling-stroke" />
                 </svg>
-                <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--gray);font-weight:600">
+                <div class="chart-range">
                   <span>${firstDate}</span>
                   <span>$${fmt(minVal)} &mdash; $${fmt(maxVal)}</span>
                   <span>${lastDate}</span>
                 </div>
-              </div>
-            </div>
-          </section>`;
+              </div>` + sectionClose;
       }
 
       function renderSignals(count) {
         if (!count) return '';
         return `
-          <section style="padding:40px 0">
-            <div class="container" style="display:flex;align-items:center;gap:16px">
-              <span style="font-weight:900;font-size:24px;text-transform:uppercase">Signals Today</span>
-              <span style="font-size:48px;font-weight:900;color:var(--accent)">${count}</span>
+          <section class="trading-section" style="padding:30px 0">
+            <div class="container">
+              <div class="signals-strip">
+                <span class="signals-label">Signals Today</span>
+                <span class="signals-value">${count}</span>
+              </div>
             </div>
           </section>`;
       }
 
       function render(d) {
-        // Update header
         $('#updated-text').textContent = 'Last updated: ' + timeAgo(d.updated_at);
         const badge = $('#market-badge');
         badge.textContent = 'Market ' + d.market_status;
-        badge.className = 'status-badge ' + (d.market_status === 'open' ? 'status-open' : 'status-closed');
+        badge.className = 'status-badge' + (d.market_status === 'open' ? ' status-open' : '');
 
-        // Build page
         let html = '';
         html += renderStats(d);
         html += renderPositions(d.open_positions || []);

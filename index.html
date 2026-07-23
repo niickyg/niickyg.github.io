@@ -3,145 +3,222 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nicholas Guerriero</title>
-  <link rel="icon" type="image/svg+xml" href="logo.svg">
-  <link rel="stylesheet" href="style_updated.css">
+  <title>Nicholas Guerriero — Park City, Utah</title>
+  <meta name="description" content="Nicholas Guerriero runs a concrete-sealing company in the summer, leads a ski delivery team in the winter, and builds software in the hours between. Park City, Utah.">
+  <meta property="og:title" content="Nicholas Guerriero">
+  <meta property="og:description" content="Concrete in the summer. Skis in the winter. Software in the hours between. Park City, Utah.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nickguerriero.com/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">NG<span class="dot">.</span></a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="homelab.html">Homelab</a></li>
+          <li><a href="blog.html">Notes</a></li>
+          <li><a href="trading.html">Trading</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
   <!-- HERO -->
   <section class="hero">
+    <svg class="topo" viewBox="0 0 720 520" fill="none" aria-hidden="true">
+      <defs>
+        <path id="contour" d="M360 42 C470 30 588 88 622 188 C656 288 606 398 494 448 C382 498 234 490 154 412 C74 334 82 192 162 112 C232 42 268 52 360 42 Z"/>
+      </defs>
+      <g stroke="#e0a458" stroke-opacity="0.09" stroke-width="1">
+        <use href="#contour"/>
+        <use href="#contour" transform="translate(360 260) scale(0.84) translate(-360 -260)"/>
+        <use href="#contour" transform="translate(360 260) scale(0.68) translate(-360 -260)"/>
+      </g>
+      <g stroke="#eae6dd" stroke-opacity="0.05" stroke-width="1">
+        <use href="#contour" transform="translate(360 260) scale(0.52) translate(-360 -260)"/>
+        <use href="#contour" transform="translate(360 260) scale(0.37) translate(-360 -260)"/>
+        <use href="#contour" transform="translate(360 260) scale(0.23) translate(-360 -260)"/>
+        <use href="#contour" transform="translate(360 260) scale(0.11) translate(-360 -260)"/>
+      </g>
+      <circle cx="360" cy="260" r="3" fill="#e0a458" fill-opacity="0.45"/>
+    </svg>
+
     <div class="container">
-      <h1 class="hero-name">Nicholas Guerriero</h1>
-      <p class="hero-tagline">I build businesses that make money.</p>
-      <div class="hero-location">Park City, Utah</div>
+      <div class="hero-inner">
+        <p class="eyebrow reveal in">Park City, Utah <span class="tick">·</span> 40.65° N / 111.50° W <span class="tick">·</span> Elev. 7,000 ft</p>
+        <h1 class="hero-name reveal in reveal-d1">Nicholas<br><em>Guerriero</em></h1>
+        <p class="hero-lede reveal in reveal-d2">I run a concrete-sealing company through the summer, lead a ski delivery team through the winter, and build software in the hours between.</p>
+        <div class="hero-actions reveal in reveal-d3">
+          <a href="#work" class="btn btn-solid">The Work</a>
+          <a href="trading.html" class="btn">Live Trading Stats</a>
+        </div>
+      </div>
     </div>
+
+    <div class="ridge" aria-hidden="true">
+      <svg viewBox="0 0 1440 260" preserveAspectRatio="none">
+        <polyline points="0,178 110,120 235,168 370,92 505,150 640,108 775,158 905,98 1040,152 1170,112 1305,162 1440,126"
+          fill="none" stroke="#e0a458" stroke-opacity="0.22" stroke-width="1.5"/>
+        <path d="M0,178 L110,120 L235,168 L370,92 L505,150 L640,108 L775,158 L905,98 L1040,152 L1170,112 L1305,162 L1440,126 L1440,260 L0,260 Z" fill="#182031"/>
+        <path d="M0,205 L150,152 L300,196 L455,136 L610,186 L765,146 L925,196 L1085,150 L1245,196 L1360,168 L1440,186 L1440,260 L0,260 Z" fill="#111722"/>
+        <path d="M0,236 L180,192 L345,226 L520,182 L700,222 L880,186 L1060,226 L1240,192 L1440,220 L1440,260 L0,260 Z" fill="#0b0e13"/>
+      </svg>
+    </div>
+
+    <a href="#work" class="scroll-cue">Scroll</a>
   </section>
 
   <!-- WORK -->
-  <section class="businesses">
+  <section id="work" class="block">
     <div class="container">
-      <h2 class="section-title">What I Do</h2>
+      <div class="section-head reveal">
+        <span class="section-num">01</span>
+        <h2 class="section-title">Two seasons</h2>
+      </div>
+      <p class="section-intro reveal">Park City doesn't really do spring and fall. I've built my working life around the two seasons it does have.</p>
+
       <div class="grid-2">
-
-        <div class="business-card">
-          <div class="card-header">
-            <span class="card-label">Owner</span>
-            <span class="card-year">Est. 2023</span>
+        <div class="panel reveal">
+          <div class="panel-meta">
+            <span>Founder &amp; Operator</span>
+            <span class="season">Summer</span>
           </div>
-          <h3 class="card-title">Mountain West Surface</h3>
-          <p class="card-desc">Concrete sealing company. Residential & commercial clients across Park City. Built on referrals and reputation.</p>
-          <div class="card-stats">
-            <div class="stat">
-              <div class="stat-value">730+</div>
-              <div class="stat-label">Days Running</div>
-            </div>
-            <div class="stat">
-              <div class="stat-value">100%</div>
-              <div class="stat-label">Referral Based</div>
-            </div>
+          <h3>Mountain West Surface</h3>
+          <p>A licensed concrete-sealing and exterior-surface company serving homes and businesses around Park City. Started in 2023 and grown entirely by referral — in a small town, the work has to speak for itself.</p>
+          <div class="panel-foot">
+            <span class="panel-facts">EST. 2023 &nbsp;·&nbsp; PARK CITY, UT</span>
+            <a href="https://mountainwestsurface.com" target="_blank" rel="noopener noreferrer" class="panel-link">mountainwestsurface.com &rarr;</a>
           </div>
         </div>
 
-        <div class="business-card">
-          <div class="card-header">
-            <span class="card-label">Team Lead</span>
-            <span class="card-year">Since 2021</span>
+        <div class="panel reveal reveal-d1">
+          <div class="panel-meta">
+            <span>Team Lead</span>
+            <span class="season">Winter</span>
           </div>
-          <h3 class="card-title">Ski Butlers</h3>
-          <p class="card-desc">Managing ski equipment rentals and client relationships during winter season. Perfect Park City gig.</p>
-          <div class="card-stats">
-            <div class="stat">
-              <div class="stat-value">3+</div>
-              <div class="stat-label">Seasons</div>
-            </div>
-            <div class="stat">
-              <div class="stat-value">Winter</div>
-              <div class="stat-label">Only</div>
-            </div>
+          <h3>Ski Butlers</h3>
+          <p>Leading delivery teams through Park City's winter rush since 2021 — hundreds of fittings, tight delivery windows, and guests who came to ski, not to wait for equipment.</p>
+          <div class="panel-foot">
+            <span class="panel-facts">SINCE 2021 &nbsp;·&nbsp; PARK CITY, UT</span>
+            <a href="https://www.skibutlers.com" target="_blank" rel="noopener noreferrer" class="panel-link">skibutlers.com &rarr;</a>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
   <!-- SIDE PROJECTS -->
-  <section class="projects">
+  <section class="block">
     <div class="container">
-      <h2 class="section-title">Side Projects</h2>
-      <div class="grid-3">
+      <div class="section-head reveal">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Built after hours</h2>
+      </div>
+      <p class="section-intro reveal">Side projects in the honest sense of the word: nights, off-seasons, and the occasional lost weekend.</p>
 
-        <div class="project-card">
-          <h3 class="project-title">Crypto Mining</h3>
-          <p class="project-desc">Personal mining operation. Learning blockchain, managing hardware, exploring passive income.</p>
-        </div>
-
-        <a href="trading.html" class="project-card" style="text-decoration:none;color:inherit;display:block">
-          <h3 class="project-title">Automated Trading</h3>
-          <p class="project-desc">Building systems to automate trading strategies. Process over profits.</p>
-          <div style="margin-top:12px;font-size:12px;font-weight:500;letter-spacing:0.06em;color:var(--text-dim)">View Live Stats &rarr;</div>
+      <div class="rows">
+        <a href="trading.html" class="row reveal">
+          <span class="row-num">/01</span>
+          <span>
+            <span class="row-title">Automated Trading</span>
+            <span class="row-desc">Trading systems built on relative-strength methodology, run with real money and deliberately small size. Every trade the system takes — wins, losses, and the boring parts — is published live.</span>
+            <span class="row-tags">Python &nbsp;/&nbsp; Relative Strength &nbsp;/&nbsp; Real Money</span>
+          </span>
+          <span class="row-cta">Live stats &rarr;</span>
         </a>
 
-        <div class="project-card">
-          <h3 class="project-title">Homelab</h3>
-          <p class="project-desc">Running servers for media, storage, and experiments. Always a work in progress.</p>
-        </div>
+        <a href="https://github.com/niickyg/goto-automation" target="_blank" rel="noopener noreferrer" class="row reveal">
+          <span class="row-num">/02</span>
+          <span>
+            <span class="row-title">Call Automation</span>
+            <span class="row-desc">An AI pipeline that turns recorded business calls into transcripts, sentiment, and action items — running in production on FastAPI, React, and Whisper.</span>
+            <span class="row-tags">FastAPI &nbsp;/&nbsp; React &nbsp;/&nbsp; Whisper</span>
+          </span>
+          <span class="row-cta">GitHub &nearr;</span>
+        </a>
 
+        <a href="homelab.html" class="row reveal">
+          <span class="row-num">/03</span>
+          <span>
+            <span class="row-title">The Homelab</span>
+            <span class="row-desc">A Fedora server that handles media streaming, network storage, and whichever experiment survives the weekend.</span>
+            <span class="row-tags">Fedora &nbsp;/&nbsp; Docker &nbsp;/&nbsp; Jellyfin</span>
+          </span>
+          <span class="row-cta">The rack &rarr;</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="about">
+  <!-- NOTES -->
+  <section class="block">
     <div class="container">
-      <div class="about-grid">
-        <div class="about-content">
-          <h2 class="section-title">Work Hard, Play Harder</h2>
-          <p>Based in Park City. When I'm not sealing concrete or building businesses, you'll find me skiing, mountain biking, golfing, or hanging out with friends.</p>
-          <p>I love the process of building things, solving problems, and making stuff work. Whether it's growing a business, automating a system, or just tinkering in my homelab.</p>
-        </div>
-        <div class="about-stats">
-          <div class="stat-block">
-            <div class="stat-big">4</div>
-            <div class="stat-text">Years Experience</div>
-          </div>
-          <div class="stat-block">
-            <div class="stat-big">1</div>
-            <div class="stat-text">Business Owned</div>
-          </div>
-          <div class="stat-block">
-            <div class="stat-big">3</div>
-            <div class="stat-text">Side Projects</div>
-          </div>
-        </div>
+      <div class="section-head reveal">
+        <span class="section-num">03</span>
+        <h2 class="section-title">Notes</h2>
+      </div>
+      <p class="section-intro reveal">Occasional writing. Mostly honest post-mortems.</p>
+
+      <div class="reveal">
+        <a href="blog.html#automation" class="note-link">
+          <span class="note-date">DEC 2025</span>
+          <span class="note-title">Building AI-Powered Call Automation</span>
+        </a>
+        <a href="blog.html#entrepreneurship" class="note-link">
+          <span class="note-date">DEC 2025</span>
+          <span class="note-title">From Employee to Entrepreneur</span>
+        </a>
+        <a href="blog.html#trading" class="note-link">
+          <span class="note-date">DEC 2025</span>
+          <span class="note-title">Algorithmic Trading: Reality vs. Hype</span>
+        </a>
       </div>
     </div>
   </section>
 
   <!-- CONTACT -->
-  <section class="contact">
-    <div class="container">
-      <h2 class="contact-title">Let's Talk</h2>
-      <p class="contact-subtitle">Always looking for interesting opportunities.</p>
-      <div class="contact-links">
-        <a href="mailto:nick@mountainwestsurface.com" class="contact-btn">Email</a>
-        <a href="https://www.linkedin.com/in/nicholas-guerriero-b33a04117" target="_blank" class="contact-btn">LinkedIn</a>
-        <a href="https://github.com/niickyg" target="_blank" class="contact-btn">GitHub</a>
+  <section class="block">
+    <div class="container contact-cta">
+      <div class="section-head reveal">
+        <span class="section-num">04</span>
+        <h2 class="section-title">Contact</h2>
+      </div>
+      <h2 class="contact-title reveal">Say <em>hello.</em></h2>
+      <p class="contact-sub reveal reveal-d1">For sealing work around Park City, questions about anything on this site, or a good excuse to talk systems.</p>
+      <div class="btn-group reveal reveal-d2">
+        <a href="mailto:nick@mountainwestsurface.com" class="btn btn-solid">Email</a>
+        <a href="https://www.linkedin.com/in/nicholas-guerriero-b33a04117" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
+        <a href="https://github.com/niickyg" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 Nicholas Guerriero</p>
+    <div class="container footer-inner">
+      <p>&copy; <span data-year>2026</span> Nicholas Guerriero</p>
+      <p class="coords">40.65° N <span class="tick">/</span> 111.50° W <span class="tick">/</span> ELEV 7,000 FT</p>
+      <div class="footer-links">
+        <a href="mailto:nick@mountainwestsurface.com">Email</a>
+        <a href="https://www.linkedin.com/in/nicholas-guerriero-b33a04117" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/niickyg" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <p class="colophon">Hand-built with plain HTML &amp; CSS &mdash; no frameworks, no trackers.</p>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>

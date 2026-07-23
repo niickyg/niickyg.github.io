@@ -1,182 +1,149 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog - Nicholas Guerriero</title>
-  <link rel="icon" type="image/svg+xml" href="logo.svg">
-  <link rel="stylesheet" href="style_updated.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Tesoro-inspired Typography: Space Grotesk + Outfit -->
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <!-- GSAP with ScrollTrigger -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes — Nicholas Guerriero</title>
+  <meta name="description" content="Occasional writing from Nick Guerriero — build logs and honest post-mortems on entrepreneurship, AI automation, and algorithmic trading.">
+  <meta property="og:title" content="Notes — Nicholas Guerriero">
+  <meta property="og:description" content="Build logs and honest post-mortems. No content calendar, no SEO bait.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nickguerriero.com/blog.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Liquid Canvas Background -->
-  <canvas id="liquid-canvas" aria-hidden="true"></canvas>
 
-  <!-- Morphing Cursor -->
-  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
-    <div class="cursor-inner"></div>
-  </div>
-
-  <!-- Floating Geometric Shapes -->
-  <div class="geometric-shape shape-1" aria-hidden="true"></div>
-  <div class="geometric-shape shape-2" aria-hidden="true"></div>
-  <div class="geometric-shape shape-3" aria-hidden="true"></div>
-
-  <!-- Navigation -->
-  <nav class="navbar" role="navigation" aria-label="Main navigation">
-    <div class="nav-container">
-      <a href="index.html" class="nav-logo">
-        <img src="logo.svg" alt="Nicholas Guerriero" class="logo-image">
-      </a>
-      <ul class="nav-menu" role="menubar">
-        <li role="none"><a href="index.html" class="nav-link" role="menuitem">Home</a></li>
-        <li role="none"><a href="about.html" class="nav-link" role="menuitem">About</a></li>
-        <li role="none"><a href="projects.html" class="nav-link" role="menuitem">Projects</a></li>
-        <li role="none"><a href="homelab.html" class="nav-link" role="menuitem">Homelab</a></li>
-        <li role="none"><a href="blog.html" class="nav-link" role="menuitem">Blog</a></li>
-        <li role="none"><a href="contact.html" class="nav-link" role="menuitem">Contact</a></li>
-        <li role="none">
-          <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light theme" role="menuitem">
-            <i class="fas fa-moon" id="theme-icon"></i>
-          </button>
-        </li>
-      </ul>
-      <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
-        <span></span>
-        <span></span>
-        <span></span>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">NG<span class="dot">.</span></a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="homelab.html">Homelab</a></li>
+          <li><a href="blog.html" class="active">Notes</a></li>
+          <li><a href="trading.html">Trading</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
       </button>
     </div>
-  </nav>
+  </header>
 
-  <!-- Blog Section -->
-  <section id="blog" class="blog">
+  <section class="page-hero">
+    <svg class="topo" viewBox="0 0 720 520" fill="none" aria-hidden="true">
+      <defs>
+        <path id="contour" d="M360 42 C470 30 588 88 622 188 C656 288 606 398 494 448 C382 498 234 490 154 412 C74 334 82 192 162 112 C232 42 268 52 360 42 Z"/>
+      </defs>
+      <g stroke="#e0a458" stroke-opacity="0.09" stroke-width="1">
+        <use href="#contour"/>
+        <use href="#contour" transform="translate(360 260) scale(0.84) translate(-360 -260)"/>
+        <use href="#contour" transform="translate(360 260) scale(0.68) translate(-360 -260)"/>
+      </g>
+      <g stroke="#eae6dd" stroke-opacity="0.05" stroke-width="1">
+        <use href="#contour" transform="translate(360 260) scale(0.52) translate(-360 -260)"/>
+        <use href="#contour" transform="translate(360 260) scale(0.37) translate(-360 -260)"/>
+      </g>
+    </svg>
     <div class="container">
-      <h2 class="section-title">Latest Posts</h2>
-      <div class="blog-grid">
-        <article class="blog-card">
-          <div class="blog-date">Dec 30, 2025</div>
-          <h3>Building AI-Powered Automation Systems</h3>
-          <p>How we built a production-ready call transcription system using OpenAI and FastAPI...</p>
-          <a href="#" class="read-more" data-blog="blog1">Read More <i class="fas fa-arrow-right"></i></a>
-        </article>
-
-        <article class="blog-card">
-          <div class="blog-date">Dec 20, 2025</div>
-          <h3>From Employee to Entrepreneur</h3>
-          <p>Lessons learned from starting Mountain West Surface while working full-time...</p>
-          <a href="#" class="read-more" data-blog="blog2">Read More <i class="fas fa-arrow-right"></i></a>
-        </article>
-
-        <article class="blog-card">
-          <div class="blog-date">Dec 10, 2025</div>
-          <h3>Algorithmic Trading: Reality vs Hype</h3>
-          <p>My experience building and testing automated trading systems with real money...</p>
-          <a href="#" class="read-more" data-blog="blog3">Read More <i class="fas fa-arrow-right"></i></a>
-        </article>
-      </div>
+      <p class="eyebrow"><span class="tick">/</span> Notes</p>
+      <h1 class="page-title">Field <em style="font-style:italic;color:var(--ember)">notes</em></h1>
+      <p class="page-lede">Occasional writing — build logs and honest post-mortems. No content calendar, no SEO bait.</p>
     </div>
   </section>
 
-  <!-- Blog Modal -->
-  <div id="blogModal" class="blog-modal">
-    <div class="blog-modal-content">
-      <span class="blog-modal-close">&times;</span>
-      <div id="blogModalBody"></div>
-    </div>
-  </div>
+  <div class="container">
 
-  <!-- Hidden Blog Content -->
-  <div id="blogContent" style="display: none;">
-    <div id="blog1">
-      <h2>Building AI-Powered Automation Systems</h2>
-      <div class="blog-date">December 30, 2025</div>
-      <p>When we decided to automate our call recording workflow at work, I knew traditional solutions wouldn't cut it. We needed something that could transcribe calls, analyze sentiment, extract action items, and present it all in a beautiful dashboard.</p>
+    <article id="automation" class="article reveal">
+      <p class="eyebrow">December 30, 2025 <span class="tick">·</span> Build Log</p>
+      <h2>Building AI-Powered Call Automation</h2>
 
-      <h3>The Tech Stack</h3>
-      <p>I chose React 18 for the frontend because of its excellent ecosystem and component reusability. The backend is FastAPI - it's incredibly fast, has automatic API documentation, and works seamlessly with Python's ML libraries.</p>
+      <p>When we decided to automate our call-recording workflow at work, I knew off-the-shelf solutions wouldn't cut it. We needed something that could transcribe calls, analyze sentiment, extract action items, and present it all in one dashboard.</p>
 
-      <p>For transcription, OpenAI's Whisper API was a no-brainer. It's accurate, fast, and handles multiple languages. We then pipe the transcripts through GPT-4 for sentiment analysis and action item extraction.</p>
+      <h3>The stack</h3>
+      <p>React 18 on the frontend for its ecosystem and component reusability. FastAPI on the backend — it's fast, documents itself, and plays well with Python's ML libraries.</p>
+      <p>For transcription, OpenAI's Whisper was the obvious choice: accurate, quick, and multilingual. Transcripts then run through GPT-4 for sentiment analysis and action-item extraction.</p>
 
-      <h3>Key Lessons</h3>
+      <h3>What I'd tell anyone building the same thing</h3>
       <ul>
-        <li><strong>Start with Docker:</strong> Containerizing from day one made deployment trivial</li>
-        <li><strong>Real-time matters:</strong> Users want live updates, not page refreshes</li>
-        <li><strong>API design is crucial:</strong> A well-designed REST API makes frontend dev smooth</li>
-        <li><strong>Cost management:</strong> OpenAI API calls add up - implement caching!</li>
+        <li><strong>Start with Docker.</strong> Containerizing from day one made deployment trivial.</li>
+        <li><strong>Real-time matters.</strong> People want live updates, not page refreshes.</li>
+        <li><strong>API design is crucial.</strong> A well-designed REST API makes the frontend almost build itself.</li>
+        <li><strong>Watch your costs.</strong> API calls add up fast — cache aggressively.</li>
       </ul>
 
-      <p>The system now processes hundreds of calls daily, automatically categorizing them by sentiment and flagging urgent action items. It's saved our team countless hours of manual review.</p>
-    </div>
+      <p>The system now processes hundreds of calls a day, categorizing them by sentiment and flagging urgent action items automatically. It has saved the team countless hours of manual review.</p>
+    </article>
 
-    <div id="blog2">
+    <article id="entrepreneurship" class="article reveal">
+      <p class="eyebrow">December 20, 2025 <span class="tick">·</span> Post-Mortem</p>
       <h2>From Employee to Entrepreneur</h2>
-      <div class="blog-date">December 20, 2025</div>
-      <p>Starting Mountain West Surface while working as a team lead at Ski Butlers was one of the most challenging decisions I've made. But it's also been one of the most rewarding.</p>
 
-      <h3>Why I Started</h3>
-      <p>Living in Utah's mountain communities, I noticed a gap in quality exterior cleaning services. Properties here face harsh winters, extreme weather, and unique maintenance challenges. I saw an opportunity to provide professional, reliable service with a tech-forward approach.</p>
+      <p>Starting Mountain West Surface while working as a team lead at Ski Butlers was one of the harder decisions I've made — and one of the most rewarding.</p>
 
-      <h3>Balancing Both Worlds</h3>
-      <p>The first six months were brutal. Managing a team during the day, running service calls evenings and weekends, handling customer inquiries at night. Here's what made it work:</p>
+      <h3>Why I started</h3>
+      <p>Living in Utah's mountain communities, I kept noticing a gap in quality exterior care. Properties here face harsh winters and extreme weather, and the service side of the market hadn't caught up. I saw room for professional, reliable work with a systems-first approach.</p>
 
+      <h3>Balancing both worlds</h3>
+      <p>The first six months were brutal: managing a team during the day, running service calls on evenings and weekends, answering customers at night. What made it work:</p>
       <ul>
-        <li><strong>Systems over hustle:</strong> I automated everything I could - scheduling, invoicing, customer communications</li>
-        <li><strong>Quality over quantity:</strong> Started small, focused on perfect service, let word-of-mouth grow the business</li>
-        <li><strong>Leverage existing skills:</strong> My tech background meant I could build our website, manage digital marketing, and create efficient workflows</li>
+        <li><strong>Systems over hustle.</strong> I automated everything I could — scheduling, invoicing, customer communications.</li>
+        <li><strong>Quality over quantity.</strong> Start small, do perfect work, and let word-of-mouth do the growing.</li>
+        <li><strong>Leverage what you know.</strong> A tech background meant I could build the website, run the marketing, and design efficient workflows myself.</li>
       </ul>
 
-      <h3>Unexpected Benefits</h3>
-      <p>Running my own business made me a better team lead. I became more empathetic to challenges, better at resource allocation, and more creative with problem-solving. The skills are transferable in both directions.</p>
+      <h3>The part I didn't expect</h3>
+      <p>Running my own business made me a better team lead. I got more empathetic about constraints, better at allocating resources, and more creative under pressure. The skills transfer in both directions.</p>
 
-      <p>If you're considering entrepreneurship while employed: start small, validate the market, build systems, and don't quit your day job until the numbers make sense. Your current job is your runway - use it wisely.</p>
-    </div>
+      <p>If you're considering entrepreneurship while employed: start small, validate the market, build systems, and don't quit your day job until the numbers make sense. Your current job is your runway — use it wisely.</p>
+    </article>
 
-    <div id="blog3">
-      <h2>Algorithmic Trading: Reality vs Hype</h2>
-      <div class="blog-date">December 10, 2025</div>
-      <p>After building multiple trading bots and running them with real money, I've learned that algorithmic trading is nothing like what YouTube gurus make it seem.</p>
+    <article id="trading" class="article reveal">
+      <p class="eyebrow">December 10, 2025 <span class="tick">·</span> Reality Check</p>
+      <h2>Algorithmic Trading: Reality vs. Hype</h2>
 
-      <h3>The Reality Check</h3>
-      <p>Most retail traders lose money. Even with sophisticated algorithms. The market is incredibly efficient, and any edge you think you've found has probably been exploited by firms with more resources, faster execution, and smarter people.</p>
+      <p>After building multiple trading bots and running them with real money, I can report that algorithmic trading is nothing like what YouTube gurus make it seem.</p>
 
-      <h3>What Actually Works</h3>
-      <p>After 18 months of development and testing, here's what I've learned:</p>
+      <h3>The reality check</h3>
+      <p>Most retail traders lose money — even with sophisticated algorithms. The market is brutally efficient, and any edge you think you've found has probably already been exploited by firms with more resources, faster execution, and smarter people.</p>
 
+      <h3>What actually matters</h3>
       <ul>
-        <li><strong>Edge is everything:</strong> Without a genuine statistical edge, you're gambling. Period.</li>
-        <li><strong>Risk management > strategy:</strong> Your position sizing and stop losses matter more than your entry signals</li>
-        <li><strong>Backtesting lies:</strong> Every backtest overfits. Forward testing reveals the truth.</li>
-        <li><strong>Transaction costs kill:</strong> Slippage and fees eat profits faster than you'd expect</li>
-        <li><strong>Psychology still matters:</strong> Even with bots, watching your account swing is emotional</li>
+        <li><strong>Edge is everything.</strong> Without a genuine statistical edge, you're gambling. Period.</li>
+        <li><strong>Risk management beats strategy.</strong> Position sizing and stops matter more than entry signals.</li>
+        <li><strong>Backtests lie.</strong> Every backtest overfits. Forward testing reveals the truth.</li>
+        <li><strong>Costs kill.</strong> Slippage and fees eat profits faster than you'd expect.</li>
+        <li><strong>Psychology still applies.</strong> Even with bots, watching your account swing is emotional.</li>
       </ul>
 
-      <h3>My Approach Now</h3>
-      <p>I use the RDT (Real Day Trading) methodology - focusing on relative strength vs the market. The bot scans for setups, but I execute manually. This combines algorithmic efficiency with human judgment.</p>
+      <h3>My approach now</h3>
+      <p>I use a relative-strength methodology: the system scans for setups against the broader market, and I keep the size small and the stops tight. Small wins, early exits, boring consistency.</p>
 
-      <p>Results: 34% win rate but 2.4:1 average win/loss ratio = profitable. Small size, tight stops, early exits. Boring but consistent.</p>
+      <p>Every trade the system takes is published on the <a href="trading.html" style="color:var(--ember);text-decoration:none;border-bottom:1px solid var(--ember-dim)">live stats page</a> — including the losing ones. If I'm going to write about trading honestly, the numbers should be public too.</p>
 
-      <p><strong>Bottom line:</strong> Algorithmic trading is a tool, not a money printer. Treat it like engineering - test rigorously, manage risk obsessively, and be honest about your edge.</p>
-    </div>
+      <p><strong>Bottom line:</strong> algorithmic trading is a tool, not a money printer. Treat it like engineering — test rigorously, manage risk obsessively, and be honest about your edge.</p>
+    </article>
+
   </div>
 
-
-  <!-- Footer -->
   <footer class="footer">
-    <p>&copy; <span id="year"></span> Nicholas Guerriero. All Rights Reserved.</p>
-    <div class="footer-social">
-      <a href="https://www.linkedin.com/in/nickguerriero/" target="_blank" aria-label="LinkedIn" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-      <a href="https://github.com/niickyg" target="_blank" aria-label="GitHub" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i></a>
-      <a href="mailto:me@nickguerriero.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+    <div class="container footer-inner">
+      <p>&copy; <span data-year>2026</span> Nicholas Guerriero</p>
+      <p class="coords">40.65° N <span class="tick">/</span> 111.50° W <span class="tick">/</span> ELEV 7,000 FT</p>
+      <div class="footer-links">
+        <a href="mailto:nick@mountainwestsurface.com">Email</a>
+        <a href="https://www.linkedin.com/in/nicholas-guerriero-b33a04117" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/niickyg" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>

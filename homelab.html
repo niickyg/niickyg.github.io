@@ -1,160 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Homelab - Nicholas Guerriero</title>
-  <link rel="icon" type="image/svg+xml" href="logo.svg">
-  <link rel="stylesheet" href="style_updated.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Tesoro-inspired Typography: Space Grotesk + Outfit -->
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <!-- GSAP with ScrollTrigger -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homelab — Nicholas Guerriero</title>
+  <meta name="description" content="Nick Guerriero's homelab: a Fedora server running Jellyfin, Docker, NFS storage, and whatever experiment survives the weekend.">
+  <meta property="og:title" content="Homelab — Nicholas Guerriero">
+  <meta property="og:description" content="Part media server, part storage array, part excuse to learn something new. It mostly stays up.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nickguerriero.com/homelab.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Liquid Canvas Background -->
-  <canvas id="liquid-canvas" aria-hidden="true"></canvas>
 
-  <!-- Morphing Cursor -->
-  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
-    <div class="cursor-inner"></div>
-  </div>
-
-  <!-- Floating Geometric Shapes -->
-  <div class="geometric-shape shape-1" aria-hidden="true"></div>
-  <div class="geometric-shape shape-2" aria-hidden="true"></div>
-  <div class="geometric-shape shape-3" aria-hidden="true"></div>
-
-  <!-- Navigation -->
-  <nav class="navbar" role="navigation" aria-label="Main navigation">
-    <div class="nav-container">
-      <a href="index.html" class="nav-logo">
-        <img src="logo.svg" alt="Nicholas Guerriero" class="logo-image">
-      </a>
-      <ul class="nav-menu" role="menubar">
-        <li role="none"><a href="index.html" class="nav-link" role="menuitem">Home</a></li>
-        <li role="none"><a href="about.html" class="nav-link" role="menuitem">About</a></li>
-        <li role="none"><a href="projects.html" class="nav-link" role="menuitem">Projects</a></li>
-        <li role="none"><a href="homelab.html" class="nav-link" role="menuitem">Homelab</a></li>
-        <li role="none"><a href="blog.html" class="nav-link" role="menuitem">Blog</a></li>
-        <li role="none"><a href="contact.html" class="nav-link" role="menuitem">Contact</a></li>
-        <li role="none">
-          <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light theme" role="menuitem">
-            <i class="fas fa-moon" id="theme-icon"></i>
-          </button>
-        </li>
-      </ul>
-      <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
-        <span></span>
-        <span></span>
-        <span></span>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">NG<span class="dot">.</span></a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="homelab.html" class="active">Homelab</a></li>
+          <li><a href="blog.html">Notes</a></li>
+          <li><a href="trading.html">Trading</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
       </button>
     </div>
-  </nav>
+  </header>
 
-  <!-- Homelab Section -->
-  <section id="homelab" class="homelab">
+  <section class="page-hero">
+    <svg class="topo" viewBox="0 0 720 520" fill="none" aria-hidden="true">
+      <defs>
+        <path id="contour" d="M360 42 C470 30 588 88 622 188 C656 288 606 398 494 448 C382 498 234 490 154 412 C74 334 82 192 162 112 C232 42 268 52 360 42 Z"/>
+      </defs>
+      <g stroke="#e0a458" stroke-opacity="0.09" stroke-width="1">
+        <use href="#contour"/>
+        <use href="#contour" transform="translate(360 260) scale(0.84) translate(-360 -260)"/>
+        <use href="#contour" transform="translate(360 260) scale(0.68) translate(-360 -260)"/>
+      </g>
+      <g stroke="#eae6dd" stroke-opacity="0.05" stroke-width="1">
+        <use href="#contour" transform="translate(360 260) scale(0.52) translate(-360 -260)"/>
+        <use href="#contour" transform="translate(360 260) scale(0.37) translate(-360 -260)"/>
+      </g>
+    </svg>
     <div class="container">
-      <h2 class="section-title">Homelab & Infrastructure</h2>
-      <div class="homelab-intro">
-        <p>My home infrastructure is a playground for learning cutting-edge technologies and hosting production-grade services. Built on enterprise hardware running Fedora, it's a testament to my passion for systems engineering and automation.</p>
-      </div>
-      <div class="homelab-grid">
-        <div class="homelab-card">
-          <div class="homelab-icon">
-            <i class="fas fa-server"></i>
-          </div>
-          <h3>Hardware</h3>
-          <ul>
-            <li>Custom-built server with enterprise-grade components</li>
+      <p class="eyebrow"><span class="tick">/</span> Homelab</p>
+      <h1 class="page-title">The <em style="font-style:italic;color:var(--ember)">rack</em></h1>
+      <p class="page-lede">Part media server, part storage array, part standing excuse to learn something new. Self-hosted on a custom-built Fedora machine — and it mostly stays up.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top: 30px">
+    <div class="container">
+
+      <div class="spec reveal">
+        <div class="spec-name">Hardware</div>
+        <div class="spec-body">
+          <h3>Custom-built server</h3>
+          <p>One machine, built by hand, doing the work of several — with GPU acceleration where it counts.</p>
+          <ul class="spec-list">
+            <li>Enterprise-grade components, assembled and tuned by hand</li>
+            <li>GPU acceleration for media transcoding</li>
             <li>NFS network storage for high-speed file sharing</li>
-            <li>GPU acceleration for media processing</li>
             <li>Redundant power and network connections</li>
           </ul>
         </div>
+      </div>
 
-        <div class="homelab-card">
-          <div class="homelab-icon">
-            <i class="fab fa-docker"></i>
-          </div>
-          <h3>Containerization</h3>
-          <ul>
-            <li>Docker & Docker Compose orchestration</li>
-            <li>Jellyfin media server with hardware transcoding</li>
-            <li>Tdarr automated media optimization</li>
-            <li>Microservices architecture</li>
-          </ul>
-        </div>
-
-        <div class="homelab-card">
-          <div class="homelab-icon">
-            <i class="fab fa-linux"></i>
-          </div>
-          <h3>Operating System</h3>
-          <ul>
-            <li>Fedora Linux for cutting-edge packages</li>
+      <div class="spec reveal">
+        <div class="spec-name">OS</div>
+        <div class="spec-body">
+          <h3>Fedora Linux</h3>
+          <p>Cutting-edge packages, sensible defaults, and security that isn't optional.</p>
+          <ul class="spec-list">
             <li>SELinux security hardening</li>
             <li>Systemd service management</li>
             <li>Automated system updates</li>
           </ul>
         </div>
+      </div>
 
-        <div class="homelab-card">
-          <div class="homelab-icon">
-            <i class="fas fa-network-wired"></i>
-          </div>
-          <h3>Networking</h3>
-          <ul>
-            <li>Custom network configuration with static IPs</li>
-            <li>NFS file sharing across devices</li>
-            <li>Secure remote access via SSH</li>
-            <li>Network performance optimization</li>
+      <div class="spec reveal">
+        <div class="spec-name">Containers</div>
+        <div class="spec-body">
+          <h3>Docker &amp; Compose</h3>
+          <p>Everything runs in containers, so experiments can fail without taking the household down with them.</p>
+          <ul class="spec-list">
+            <li>Docker Compose orchestration</li>
+            <li>Jellyfin media server with hardware transcoding</li>
+            <li>Tdarr automated media optimization</li>
+            <li>Isolated microservices layout</li>
           </ul>
         </div>
+      </div>
 
-        <div class="homelab-card">
-          <div class="homelab-icon">
-            <i class="fas fa-film"></i>
-          </div>
-          <h3>Media Services</h3>
-          <ul>
-            <li>Jellyfin streaming with 4K support</li>
+      <div class="spec reveal">
+        <div class="spec-name">Network</div>
+        <div class="spec-body">
+          <h3>Wired for purpose</h3>
+          <p>A deliberately simple network that stays out of the way.</p>
+          <ul class="spec-list">
+            <li>Static IP scheme with custom configuration</li>
+            <li>NFS file sharing across devices</li>
+            <li>Secure remote access over SSH</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="spec reveal">
+        <div class="spec-name">Media</div>
+        <div class="spec-body">
+          <h3>Jellyfin streaming</h3>
+          <p>The family-facing side of the rack: streaming that just works, on every device.</p>
+          <ul class="spec-list">
+            <li>4K streaming with hardware transcoding</li>
             <li>Automated transcoding pipeline</li>
             <li>Multi-device synchronization</li>
-            <li>Custom media library organization</li>
           </ul>
         </div>
+      </div>
 
-        <div class="homelab-card">
-          <div class="homelab-icon">
-            <i class="fas fa-code-branch"></i>
-          </div>
-          <h3>Automation</h3>
-          <ul>
-            <li>Infrastructure as Code practices</li>
+      <div class="spec reveal">
+        <div class="spec-name">Automation</div>
+        <div class="spec-body">
+          <h3>Runs itself, mostly</h3>
+          <p>The goal is a lab that needs me for the interesting problems, not the routine ones.</p>
+          <ul class="spec-list">
+            <li>Infrastructure-as-code habits</li>
             <li>Automated deployment scripts</li>
-            <li>Monitoring and logging systems</li>
+            <li>Monitoring and logging</li>
             <li>Backup and recovery procedures</li>
           </ul>
         </div>
       </div>
+
     </div>
   </section>
 
-
-  <!-- Footer -->
   <footer class="footer">
-    <p>&copy; <span id="year"></span> Nicholas Guerriero. All Rights Reserved.</p>
-    <div class="footer-social">
-      <a href="https://www.linkedin.com/in/nickguerriero/" target="_blank" aria-label="LinkedIn" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-      <a href="https://github.com/niickyg" target="_blank" aria-label="GitHub" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i></a>
-      <a href="mailto:me@nickguerriero.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+    <div class="container footer-inner">
+      <p>&copy; <span data-year>2026</span> Nicholas Guerriero</p>
+      <p class="coords">40.65° N <span class="tick">/</span> 111.50° W <span class="tick">/</span> ELEV 7,000 FT</p>
+      <div class="footer-links">
+        <a href="mailto:nick@mountainwestsurface.com">Email</a>
+        <a href="https://www.linkedin.com/in/nicholas-guerriero-b33a04117" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/niickyg" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>

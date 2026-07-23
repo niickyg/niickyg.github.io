@@ -1,203 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects - Nicholas Guerriero</title>
-  <link rel="icon" type="image/svg+xml" href="logo.svg">
-  <link rel="stylesheet" href="style_updated.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Tesoro-inspired Typography: Space Grotesk + Outfit -->
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <!-- GSAP with ScrollTrigger -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Nicholas Guerriero</title>
+  <meta name="description" content="Businesses, trading systems, and infrastructure built and run by Nicholas Guerriero — Mountain West Surface, automated trading, AI call automation, and a homelab.">
+  <meta property="og:title" content="Projects — Nicholas Guerriero">
+  <meta property="og:description" content="Businesses, bots, and infrastructure — everything real, in use, and maintained.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nickguerriero.com/projects.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Subtle Liquid Canvas Background -->
-  <canvas id="liquid-canvas" aria-hidden="true"></canvas>
 
-  <!-- Navigation -->
-  <nav class="navbar" role="navigation" aria-label="Main navigation">
-    <div class="nav-container">
-      <a href="index.html" class="nav-logo">
-        <img src="logo.svg" alt="Nicholas Guerriero" class="logo-image">
-      </a>
-      <ul class="nav-menu" role="menubar">
-        <li role="none"><a href="index.html" class="nav-link" role="menuitem">Home</a></li>
-        <li role="none"><a href="about.html" class="nav-link" role="menuitem">About</a></li>
-        <li role="none"><a href="projects.html" class="nav-link active" role="menuitem">Projects</a></li>
-        <li role="none"><a href="homelab.html" class="nav-link" role="menuitem">Homelab</a></li>
-        <li role="none"><a href="blog.html" class="nav-link" role="menuitem">Blog</a></li>
-        <li role="none"><a href="contact.html" class="nav-link" role="menuitem">Contact</a></li>
-        <li role="none">
-          <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light theme" role="menuitem">
-            <i class="fas fa-moon" id="theme-icon"></i>
-          </button>
-        </li>
-      </ul>
-      <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
-        <span></span>
-        <span></span>
-        <span></span>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">NG<span class="dot">.</span></a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html" class="active">Projects</a></li>
+          <li><a href="homelab.html">Homelab</a></li>
+          <li><a href="blog.html">Notes</a></li>
+          <li><a href="trading.html">Trading</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
       </button>
     </div>
-  </nav>
+  </header>
 
-  <!-- Hero Section for Projects Page -->
-  <section class="page-hero-tesoro">
-    <div class="page-hero-content">
-      <h1 class="page-mega-title">Projects</h1>
-      <p class="page-hero-subtitle">From business ventures to automation systems</p>
+  <section class="page-hero">
+    <svg class="topo" viewBox="0 0 720 520" fill="none" aria-hidden="true">
+      <defs>
+        <path id="contour" d="M360 42 C470 30 588 88 622 188 C656 288 606 398 494 448 C382 498 234 490 154 412 C74 334 82 192 162 112 C232 42 268 52 360 42 Z"/>
+      </defs>
+      <g stroke="#e0a458" stroke-opacity="0.09" stroke-width="1">
+        <use href="#contour"/>
+        <use href="#contour" transform="translate(360 260) scale(0.84) translate(-360 -260)"/>
+        <use href="#contour" transform="translate(360 260) scale(0.68) translate(-360 -260)"/>
+      </g>
+      <g stroke="#eae6dd" stroke-opacity="0.05" stroke-width="1">
+        <use href="#contour" transform="translate(360 260) scale(0.52) translate(-360 -260)"/>
+        <use href="#contour" transform="translate(360 260) scale(0.37) translate(-360 -260)"/>
+      </g>
+    </svg>
+    <div class="container">
+      <p class="eyebrow"><span class="tick">/</span> Projects</p>
+      <h1 class="page-title">Built &amp; <em style="font-style:italic;color:var(--ember)">running</em></h1>
+      <p class="page-lede">Businesses, bots, and infrastructure. Everything on this page is real — in use, in production, and maintained by me. The trading systems publish their <a href="trading.html" style="color:var(--ember);text-decoration:none;border-bottom:1px solid var(--ember-dim)">results live</a>.</p>
     </div>
   </section>
 
-  <!-- Project 1: Mountain West Surface - Image Left -->
-  <section class="tesoro-section tesoro-project-section">
-    <div class="tesoro-container">
-      <div class="tesoro-row">
-        <div class="tesoro-image-col">
-          <div class="geometric-image-wrapper clip-octagon-image">
-            <div class="geometric-image-placeholder geometric-image-project">
-              <i class="fas fa-spray-can"></i>
-            </div>
-          </div>
-        </div>
-        <div class="tesoro-text-col">
-          <span class="project-label">Business Venture</span>
-          <h2 class="tesoro-heading">Mountain West Surface</h2>
-          <p class="tesoro-body">Licensed exterior cleaning and protection company serving Utah's mountain communities. Specializing in pressure washing, concrete sealing, and softwashing services.</p>
-          <div class="project-tags-tesoro">
-            <span class="tag-tesoro">Business</span>
-            <span class="tag-tesoro">Service Industry</span>
-            <span class="tag-tesoro">Utah</span>
-          </div>
-          <a href="https://mountainwestsurface.com" target="_blank" class="tesoro-link">Visit Website <i class="fas fa-arrow-right"></i></a>
-        </div>
+  <section class="block" style="padding-top: 30px">
+    <div class="container">
+      <div class="rows">
+
+        <a href="https://mountainwestsurface.com" target="_blank" rel="noopener noreferrer" class="row reveal">
+          <span class="row-num">/01</span>
+          <span>
+            <span class="row-title">Mountain West Surface</span>
+            <span class="row-desc">A licensed concrete-sealing and exterior-surface company serving homes and businesses around Park City. The rare project here with a truck instead of a repo — grown entirely by referral since 2023.</span>
+            <span class="row-tags">Business &nbsp;/&nbsp; Est. 2023 &nbsp;/&nbsp; Park City, UT</span>
+          </span>
+          <span class="row-cta">Website &nearr;</span>
+        </a>
+
+        <a href="https://github.com/niickyg/rdt-trading-system" target="_blank" rel="noopener noreferrer" class="row reveal">
+          <span class="row-num">/02</span>
+          <span>
+            <span class="row-title">RDT Trading System</span>
+            <span class="row-desc">An autonomous trading bot built on Real Relative Strength methodology — multi-agent architecture, backtesting, risk management, and parameter optimization. Runs with real money at deliberately small size, and publishes every result unedited.</span>
+            <span class="row-tags">Python &nbsp;/&nbsp; SQLAlchemy &nbsp;/&nbsp; Asyncio &nbsp;/&nbsp; Docker</span>
+          </span>
+          <span class="row-cta">GitHub &nearr;</span>
+        </a>
+
+        <a href="https://github.com/niickyg/oanda-trading-bot" target="_blank" rel="noopener noreferrer" class="row reveal">
+          <span class="row-num">/03</span>
+          <span>
+            <span class="row-title">OANDA Trading Bot</span>
+            <span class="row-desc">A forex trading bot with multiple strategy engines, technical analysis, and statistical-arbitrage experiments — built for automated market analysis and execution.</span>
+            <span class="row-tags">Python &nbsp;/&nbsp; OANDA API &nbsp;/&nbsp; Technical Analysis</span>
+          </span>
+          <span class="row-cta">GitHub &nearr;</span>
+        </a>
+
+        <a href="https://github.com/niickyg/goto-automation" target="_blank" rel="noopener noreferrer" class="row reveal">
+          <span class="row-num">/04</span>
+          <span>
+            <span class="row-title">GoTo Call Automation</span>
+            <span class="row-desc">A production AI system that transcribes recorded business calls and extracts sentiment and action items into a live dashboard. Hundreds of calls a day, processed automatically.</span>
+            <span class="row-tags">React &nbsp;/&nbsp; FastAPI &nbsp;/&nbsp; PostgreSQL &nbsp;/&nbsp; OpenAI &nbsp;/&nbsp; Docker</span>
+          </span>
+          <span class="row-cta">GitHub &nearr;</span>
+        </a>
+
+        <a href="homelab.html" class="row reveal">
+          <span class="row-num">/05</span>
+          <span>
+            <span class="row-title">The Homelab</span>
+            <span class="row-desc">Dockerized media and storage infrastructure on Fedora — Jellyfin streaming with hardware transcoding, automated media optimization, and NFS storage across the network.</span>
+            <span class="row-tags">Fedora &nbsp;/&nbsp; Docker &nbsp;/&nbsp; Jellyfin &nbsp;/&nbsp; NFS</span>
+          </span>
+          <span class="row-cta">The rack &rarr;</span>
+        </a>
+
       </div>
     </div>
   </section>
 
-  <!-- Project 2: GoTo Call Automation - Image Right -->
-  <section class="tesoro-section tesoro-section-alt tesoro-project-section">
-    <div class="tesoro-container">
-      <div class="tesoro-row tesoro-row-reverse">
-        <div class="tesoro-image-col">
-          <div class="geometric-image-wrapper clip-hexagon-image">
-            <div class="geometric-image-placeholder geometric-image-project">
-              <i class="fas fa-phone-volume"></i>
-            </div>
-          </div>
-        </div>
-        <div class="tesoro-text-col">
-          <span class="project-label">AI System</span>
-          <h2 class="tesoro-heading">GoTo Call Automation</h2>
-          <p class="tesoro-body">Production-ready AI-powered call recording transcription and analysis system with real-time dashboards, sentiment analysis, and automated action items.</p>
-          <div class="project-tags-tesoro">
-            <span class="tag-tesoro">React</span>
-            <span class="tag-tesoro">FastAPI</span>
-            <span class="tag-tesoro">PostgreSQL</span>
-            <span class="tag-tesoro">OpenAI</span>
-            <span class="tag-tesoro">Docker</span>
-          </div>
-          <a href="https://github.com/niickyg/goto-automation" target="_blank" class="tesoro-link">View on GitHub <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project 3: RDT Trading System - Image Left -->
-  <section class="tesoro-section tesoro-project-section">
-    <div class="tesoro-container">
-      <div class="tesoro-row">
-        <div class="tesoro-image-col">
-          <div class="geometric-image-wrapper clip-diamond-image">
-            <div class="geometric-image-placeholder geometric-image-project">
-              <i class="fas fa-chart-line"></i>
-            </div>
-          </div>
-        </div>
-        <div class="tesoro-text-col">
-          <span class="project-label">Trading Algorithm</span>
-          <h2 class="tesoro-heading">RDT Trading System</h2>
-          <p class="tesoro-body">Autonomous trading bot with multi-agent architecture implementing Real Relative Strength methodology. Features backtesting, risk management, and parameter optimization.</p>
-          <div class="project-tags-tesoro">
-            <span class="tag-tesoro">Python</span>
-            <span class="tag-tesoro">SQLAlchemy</span>
-            <span class="tag-tesoro">Asyncio</span>
-            <span class="tag-tesoro">Docker</span>
-          </div>
-          <a href="https://github.com/niickyg/rdt-trading-system" target="_blank" class="tesoro-link">View on GitHub <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project 4: OANDA Trading Bot - Image Right -->
-  <section class="tesoro-section tesoro-section-alt tesoro-project-section">
-    <div class="tesoro-container">
-      <div class="tesoro-row tesoro-row-reverse">
-        <div class="tesoro-image-col">
-          <div class="geometric-image-wrapper clip-octagon-image">
-            <div class="geometric-image-placeholder geometric-image-project">
-              <i class="fas fa-robot"></i>
-            </div>
-          </div>
-        </div>
-        <div class="tesoro-text-col">
-          <span class="project-label">Automation</span>
-          <h2 class="tesoro-heading">OANDA Trading Bot</h2>
-          <p class="tesoro-body">Forex trading bot with technical analysis, multiple strategy engines, and statistical arbitrage. Designed for automated market analysis and trade execution.</p>
-          <div class="project-tags-tesoro">
-            <span class="tag-tesoro">Python</span>
-            <span class="tag-tesoro">OANDA API</span>
-            <span class="tag-tesoro">Technical Analysis</span>
-          </div>
-          <a href="https://github.com/niickyg/oanda-trading-bot" target="_blank" class="tesoro-link">View on GitHub <i class="fas fa-arrow-right"></i></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project 5: Media Server Infrastructure - Image Left -->
-  <section class="tesoro-section tesoro-project-section">
-    <div class="tesoro-container">
-      <div class="tesoro-row">
-        <div class="tesoro-image-col">
-          <div class="geometric-image-wrapper clip-hexagon-image">
-            <div class="geometric-image-placeholder geometric-image-project">
-              <i class="fas fa-server"></i>
-            </div>
-          </div>
-        </div>
-        <div class="tesoro-text-col">
-          <span class="project-label">Infrastructure</span>
-          <h2 class="tesoro-heading">Media Server Infrastructure</h2>
-          <p class="tesoro-body">Dockerized home media server with Jellyfin for streaming. Infrastructure design and container orchestration for personal media management.</p>
-          <div class="project-tags-tesoro">
-            <span class="tag-tesoro">Docker</span>
-            <span class="tag-tesoro">Jellyfin</span>
-            <span class="tag-tesoro">Infrastructure</span>
-            <span class="tag-tesoro">Linux</span>
-          </div>
-          <span class="tesoro-link tesoro-link-disabled">Private Project</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer-tesoro">
-    <div class="footer-tesoro-content">
-      <p class="footer-copyright">&copy; <span id="year"></span> Nicholas Guerriero</p>
-      <div class="footer-social-links">
-        <a href="https://www.linkedin.com/in/nickguerriero/" target="_blank" aria-label="LinkedIn" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-        <a href="https://github.com/niickyg" target="_blank" aria-label="GitHub" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i></a>
-        <a href="mailto:me@nickguerriero.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span data-year>2026</span> Nicholas Guerriero</p>
+      <p class="coords">40.65° N <span class="tick">/</span> 111.50° W <span class="tick">/</span> ELEV 7,000 FT</p>
+      <div class="footer-links">
+        <a href="mailto:nick@mountainwestsurface.com">Email</a>
+        <a href="https://www.linkedin.com/in/nicholas-guerriero-b33a04117" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/niickyg" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>
