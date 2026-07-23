@@ -1,10 +1,10 @@
 # CLAUDE.md
 
 ## Overview
-Personal site for Nicholas Guerriero — Park City, Utah. Showcases his businesses (Mountain West Surface, Ski Butlers), side projects (automated trading, call automation, homelab), writing, and contact info. Hosted on GitHub Pages with custom domain (`nickguerriero.com`).
+Personal site for Nicholas Guerriero — Park City, Utah. A 'subtle resume': his company Mountain West Surface (one-man concrete sealing, Summit & Wasatch counties), winter work at Ski Butlers, summer forecaddying, and the systems he's built (custom CRM, trading bots, call automation, homelab), plus writing and contact info. Hosted on GitHub Pages with custom domain (`nickguerriero.com`).
 
 ## Design
-"Alpine editorial" — dark alpine palette (#0b0e13 bg, #e0a458 alpenglow accent), Fraunces (display serif) + Inter (body) + JetBrains Mono (labels/data), topographic contour and ridgeline motifs, coordinates/elevation as recurring details. Voice: modest on the surface, deep underneath; no buzzwords, no fake stats — the real numbers render even when they're bad.
+"Alpine editorial" — dark alpine palette (#0b0e13 bg, #e0a458 alpenglow accent), Fraunces (display serif) + Inter (body) + JetBrains Mono (labels/data), topographic contour and ridgeline motifs, coordinates/elevation as recurring details. Voice: modest on the surface, deep underneath; no buzzwords, no fake stats — the real numbers render even when they're bad. Honesty rules: Nick is an employee (not team lead) at Ski Butlers; the golf club is never named; no age published; the tech framing is always 'built with AI tools, not a software engineer' — never overstate.
 
 V2 interactive layer (all hand-rolled in `site.js`, no libraries):
 - **Seasons** — `data-season` on `<html>`: summer (amber) / winter (glacial blue, `#8ec4e6`). Toggle injected into the nav on every page; defaults by month (Nov–Apr winter); persisted in localStorage (`ng-season`). `[data-season-text]` elements swap copy per season.
