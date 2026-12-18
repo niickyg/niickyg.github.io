@@ -22,7 +22,7 @@
     return fetch(HELPER, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (d) {
-          if (!res.ok && !d.error) d.error = "That didn't work. Try again in a minute."; return d;
+          d.status = res.status; if (!res.ok && !d.error) d.error = "That didn't work. Try again in a minute."; return d;
         });
       }, function () { return { error: "Can't reach the dots right now." }; });
   }
@@ -59,7 +59,8 @@
     var got = SAMPLE ? Promise.resolve(sampleShape(thing)) : call({ action: "shape", thing: thing });
     got.then(function (r) {
       d.think(false);
-      if (!r || !r.ok || !r.paths || !d.show(r.paths.join(" "), 7000)) line("ask-it ask-aside", "The dots couldn't manage that one.");
+      if (r && r.error) line("ask-it ask-aside", r.status === 429 ? "The dots are out of drawings for now. Try again later." : r.error);
+      else if (!r || !r.ok || !r.paths || !d.show(r.paths.join(" "), 7000)) line("ask-it ask-aside", "The dots couldn't manage that one.");
     });
   }
 
