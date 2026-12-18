@@ -1,0 +1,24 @@
+  <header class="hero" id="hero">
+    <canvas id="dots" aria-hidden="true"></canvas>
+    <h1 class="vh">Nick Guerriero</h1>
+    <div id="namebox" role="img" aria-label="The name Nick Guerriero, drawn in dots"></div>
+    <div class="under">
+      <div>
+        <p class="prob"><span class="live" aria-hidden="true"></span><span id="prob">Nick is probably <em>up to something</em>.</span></p>
+        <p class="hint mono">Push the dots around, or tap to scatter them.</p>
+        <div class="ask" id="ask" hidden>
+          <div class="ask-log" id="ask-log" aria-live="polite"></div>
+          <form class="draw" id="ask-form">
+            <label class="vh" for="ask-in">Say something to the dots</label>
+            <input id="ask-in" type="text" maxlength="300" autocomplete="off" placeholder="Say anything. The dots are listening.">
+            <button class="btn" type="submit" id="ask-go">Send</button>
+          </form>
+        </div>
+      </div>
+      <div class="btns">
+        <a class="btn" href="mailto:{{ site.email }}">Email <span class="lc">{{ site.email }}</span></a>
+        <a class="btn" href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+        <a class="btn" id="vcard" href="{{ '/nick-guerriero.vcf' | relative_url }}" download="nick-guerriero.vcf">Save contact <span aria-hidden="true">+</span></a>
+      </div>
+    </div>
+  </header>

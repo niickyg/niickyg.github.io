@@ -79,7 +79,7 @@
     var STEP = 1000 / 60;
     var CW = 0, CH = 0, W = 0, H = 0, ox = 0, oy = 0, dpr = 1, g = 5, N = 0, S = 0, R = 80;
     var P = null, HN = null, ST = null, layer = null, mx = -9999, my = -9999, shaped = false, backT = 0;
-    var awake = false, visible = true, queued = false, last = 0, acc = 0, sim = 0;
+    var thinking = false, awake = false, visible = true, queued = false, last = 0, acc = 0, sim = 0;
     var INK = "#E9EBE4";
     function ink() { try { var v = getComputedStyle(document.documentElement).getPropertyValue("--ink").replace(/\s/g, ""); if (v) INK = v; } catch (e) {} }
 
@@ -129,13 +129,15 @@
         x += vx; y += vy; if (x > CW + 4) x = -4; else if (x < -4) x = CW + 4; if (y > CH + 4) y = -4; else if (y < -4) y = CH + 4;
         ST[k] = x; ST[k + 1] = y; ST[k + 2] = vx; ST[k + 3] = vy;
       }
-      var near = mx > ox - R && mx < ox + W + R && my > oy - R && my < oy + H + R;
+      if (thinking) awake = true; // a slow ripple runs through the dots while Claude thinks
+    var near = mx > ox - R && mx < ox + W + R && my > oy - R && my < oy + H + R;
       if (!awake && !near) return; // the name is at rest: nothing to compute
       var moving = false;
       for (i = 0; i < N; i++) {
         k = i * 6; x = P[k]; y = P[k + 1]; vx = P[k + 2]; vy = P[k + 3];
         var hx = P[k + 4] - x, hy = P[k + 5] - y;
         vx += hx * 0.055; vy += hy * 0.055;
+      if (thinking) { vx += Math.sin(time * 5 - P[k + 4] * 0.035) * 0.32; vy += Math.cos(time * 4 + P[k + 5] * 0.05) * 0.32; }
         if (near) { dx = x - mx; dy = y - my; d2 = dx * dx + dy * dy; if (d2 < R2 && d2 > 0.01) { dd = Math.sqrt(d2); f = (1 - dd / R) * 5.5; vx += dx / dd * f; vy += dy / dd * f; } }
         vx *= 0.8; vy *= 0.8; x += vx; y += vy;
         if (!moving && (vx > 0.03 || vx < -0.03 || vy > 0.03 || vy < -0.03 || hx > 0.12 || hx < -0.12 || hy > 0.12 || hy < -0.12)) moving = true;
@@ -212,7 +214,8 @@
       clearTimeout(backT); backT = setTimeout(home, ms || 5200);
       return true;
     }
-    window.ngDots = { show: show, home: home, ready: function () { return !still && N > 0 && !!window.Path2D; } };
+    function think(on) { thinking = !!on && !still; if (thinking) { awake = true; run(); } }
+  window.ngDots = { show: show, home: home, think: think, ready: function () { return !still && N > 0 && !!window.Path2D; } };
 
     // rebuild only when the header really changes size (not when a phone hides its address bar)
     var rt = 0;
