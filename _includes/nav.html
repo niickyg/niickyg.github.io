@@ -1,0 +1,8 @@
+  <div class="topbar">
+    <nav class="tabs" aria-label="Sections">
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
+      {% if site.posts.size > 0 %}<a href="{{ '/notes/' | relative_url }}"{% if page.url == '/notes/' or page.layout == 'post' %} aria-current="page"{% endif %}>Notes</a>{% endif %}
+      <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+    </nav>
+    <div class="strip mono"><span id="date"></span><span>Park City<span class="st">, Utah</span></span></div>
+  </div>

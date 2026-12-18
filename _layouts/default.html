@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"{% if site.palette %} data-pal="{{ site.palette }}"{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
+{% capture desc %}{% if page.layout == 'post' and page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | strip | truncate: 160 | escape }}{% else %}{{ site.description | escape }}{% endif %}{% endcapture %}
+<meta name="description" content="{{ desc }}">
+<meta name="theme-color" content="#090B0A">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title }}{% endif %}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<meta property="og:image" content="{{ '/assets/og.png' | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+<link rel="preload" href="{{ '/assets/anton.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/soft.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+<script>document.documentElement.className = "js";</script>
+<noscript><style>h1.vh{position:static;width:auto;height:auto;clip:auto;clip-path:none;white-space:normal;font-family:var(--display);font-weight:400;font-size:17vw;line-height:.95;text-transform:uppercase}#namebox,.hint,#dots{display:none}</style></noscript>
+</head>
+<body>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="wrap">
+{% include nav.html %}
+<main>
+{{ content }}
+</main>
+  <footer class="mono">
+    <span>This website will not track you, sell you anything, or explain everything.</span>
+    <span>nickyg.net</span>
+  </footer>
+</div>
+<div class="note mono" id="note" role="status"></div>
+<script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+</body>
+</html>

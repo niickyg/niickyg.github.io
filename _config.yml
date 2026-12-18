@@ -1,0 +1,14 @@
+title: Nick Guerriero
+description: Personal site of Nick Guerriero. Park City, Utah.
+url: https://nickyg.net
+email: me@nickyg.net
+linkedin: https://www.linkedin.com/in/nickguerriero/
+timezone: America/Denver
+future: true
+markdown: kramdown
+permalink: /notes/:title/
+palette:                  # colours: leave empty for pine, or midnight, alpine, ember, dusk
+exclude: [README.md, .gitignore]
+defaults:
+  - scope: { type: posts }
+    values: { layout: post }

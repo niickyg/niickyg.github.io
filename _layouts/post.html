@@ -1,0 +1,14 @@
+---
+layout: default
+---
+  <article class="post">
+    <h1>{{ page.title | escape }}</h1>
+    <div class="meta mono"><span>{{ page.date | date: "%a %b %-d %Y" }}</span><span>From Nick</span></div>
+    <div class="prose">
+{{ content }}
+    </div>
+    <nav class="pn mono">
+      <span>{% if page.previous %}<a href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title | escape }}</a>{% endif %}</span>
+      <span>{% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }} &rarr;</a>{% endif %}</span>
+    </nav>
+  </article>

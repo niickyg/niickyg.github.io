@@ -1,4 +1,6 @@
-Hi,
-This is the README for my website repository. 
-Theres really not all that much to it. My website, at the time of writing (01/31/2025), is designed to be a digital resume.
-I am going to keep this short for now but I certainly plan to add more as time goes on and changes or improvements to my website are made. Especially, if I add any features or functionality that significanty change the scope of the website. 
+# nickyg.net
+
+Personal site of Nick Guerriero. Built with Jekyll and served by GitHub Pages from the `main` branch.
+
+- Posts live in `_posts/` as Markdown files named `YYYY-MM-DD-title.md`.
+- Colours: set `palette` in `_config.yml` (empty for pine, or midnight, alpine, ember, dusk).

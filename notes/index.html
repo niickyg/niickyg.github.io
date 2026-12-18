@@ -1,0 +1,11 @@
+---
+layout: default
+title: Notes
+---
+  <div class="phead"><h1>Notes</h1><span class="mono">{% if site.posts.size == 0 %}Nothing posted yet{% else %}{{ site.posts.size }} {% if site.posts.size == 1 %}note{% else %}notes{% endif %} so far, newest first{% endif %}</span></div>
+  {% if site.posts.size > 0 %}<section class="plist card rv" aria-label="All notes">
+    {% assign cur = "" %}
+    {% for post in site.posts %}{% capture m %}{{ post.date | date: "%B %Y" }}{% endcapture %}{% if m != cur %}<h2 class="mh mono">{{ m }}</h2>{% assign cur = m %}{% endif %}
+    <a class="pl" href="{{ post.url | relative_url }}"><span class="mono">{{ post.date | date: "%b %-d %Y" }}</span><span class="t">{{ post.title | escape }}</span><span class="mono n">Read</span></a>
+    {% endfor %}
+  </section>{% endif %}
