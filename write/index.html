@@ -1,0 +1,54 @@
+---
+layout: default
+title: Write
+noindex: true
+css: /assets/write.css
+---
+  <div class="phead"><h1>Write</h1><span class="mono" id="w-meter" hidden></span></div>
+
+  <section class="card w-lock" id="w-lock" aria-label="Sign in">
+    <p class="w-lead">This page is Nick's. If you are not Nick, <a href="{{ '/' | relative_url }}">the front page</a> is more fun.</p>
+    <form id="w-login" class="w-row" autocomplete="off">
+      <label class="vh" for="w-pass">Passphrase</label>
+      <input id="w-pass" type="password" placeholder="Passphrase" autocomplete="current-password" required>
+      <button class="btn" type="submit">Unlock</button>
+    </form>
+    <p class="mono w-msg" id="w-lock-msg" role="status"></p>
+  </section>
+
+  <div class="w-app" id="w-app" hidden>
+    <p class="mono w-msg w-setup" id="w-setup" role="status" hidden></p>
+    <div class="w-grid">
+      <section class="card w-chat" aria-label="Think it through">
+        <div class="top mono"><span>Think it through</span><button type="button" class="w-link" id="w-newchat">Start over</button></div>
+        <div class="w-log" id="w-log" aria-live="polite"></div>
+        <form id="w-ask" class="w-ask">
+          <label class="vh" for="w-q">Message</label>
+          <textarea id="w-q" rows="2" placeholder="No idea yet? Say so. Got one? Say it badly."></textarea>
+          <div class="w-row">
+            <label class="mono w-check"><input type="checkbox" id="w-share"> Show it my draft</label>
+            <button class="btn" type="submit" id="w-send">Send</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card w-edit" aria-label="Your post">
+        <div class="top mono"><span>Your post</span><span id="w-saved"></span></div>
+        <label class="vh" for="w-title">Title</label>
+        <input id="w-title" type="text" maxlength="140" placeholder="Title">
+        <label class="vh" for="w-text">Post</label>
+        <textarea id="w-text" rows="14" placeholder="Write it here. Plain text works. Markdown works too."></textarea>
+        <div class="w-row">
+          <span class="mono" id="w-count"></span>
+          <button class="btn" type="button" id="w-publish">Publish</button>
+        </div>
+        <p class="mono w-msg" id="w-pub-msg" role="status"></p>
+      </section>
+    </div>
+
+    <section class="card w-posts" aria-label="Published posts">
+      <div class="top mono"><span>Already up</span><button type="button" class="w-link" id="w-signout">Lock this page</button></div>
+      <div id="w-posts" class="mono"></div>
+    </section>
+  </div>
+  <script src="{{ '/assets/write.js' | relative_url }}" defer></script>

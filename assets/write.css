@@ -1,0 +1,36 @@
+/* The private writing page. Same look as the rest of the site. */
+.w-lead{margin:0 0 18px;color:var(--soft);max-width:52ch}
+.w-lead a{color:var(--ink);text-decoration-color:var(--green);text-underline-offset:3px}
+.w-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.w-lock .w-row{justify-content:flex-start}
+.w-msg{margin:12px 0 0;min-height:1.45em}
+.w-msg.bad{color:#ff9d8a}
+.w-msg.good{color:var(--green)}
+.w-setup{margin:0 0 14px;padding:0 clamp(8px,1vw,14px)}
+.w-app input[type=text],.w-lock input,.w-app textarea{font:inherit;color:var(--ink);background:var(--fill);border:1px solid var(--line-2);border-radius:16px;padding:12px 14px;width:100%;min-width:0}
+.w-lock input{flex:1 1 220px;max-width:360px;border-radius:999px;padding:11px 18px;min-height:46px}
+.w-app textarea{resize:vertical;line-height:1.6;display:block}
+.w-app input::placeholder,.w-lock input::placeholder,.w-app textarea::placeholder{color:var(--dim)}
+.w-app button.btn,.w-lock button.btn{cursor:pointer;font-family:inherit}
+.w-app button[disabled]{opacity:.5;cursor:default}
+.w-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(14px,1.8vw,22px);align-items:start}
+.w-app .top{display:flex;justify-content:space-between;gap:12px;margin-bottom:14px}
+.w-link{font:inherit;color:var(--dim);background:none;border:0;border-bottom:1px solid var(--line-2);padding:0;cursor:pointer}
+.w-log{display:flex;flex-direction:column;gap:10px;max-height:min(52vh,520px);overflow-y:auto;margin-bottom:14px;overscroll-behavior:contain}
+.w-log:empty{display:none}
+.w-log p{margin:0;padding:10px 14px;border-radius:16px;font-size:15.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:break-word;max-width:92%}
+.w-log .me{align-self:flex-end;background:rgba(var(--acc-rgb),.14);color:var(--ink)}
+.w-log .ai{align-self:flex-start;background:var(--fill-2);color:var(--soft)}
+.w-log .wait{color:var(--dim)}
+.w-ask textarea{margin-bottom:10px}
+.w-check{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+.w-check input{accent-color:var(--green);width:16px;height:16px}
+.w-edit #w-title{font-weight:650;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;margin-bottom:10px}
+.w-edit textarea{margin-bottom:12px;min-height:320px}
+.w-posts{margin-top:clamp(14px,1.8vw,22px)}
+.w-posts .it{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.w-posts .it:first-child{border-top:0}
+.w-posts .it span{overflow-wrap:anywhere}
+@media (hover:hover){.w-link:hover{color:var(--green);border-color:var(--green)}}
+@media (max-width:860px){.w-grid{grid-template-columns:minmax(0,1fr)}.w-log p{max-width:100%}}
+@media (max-width:560px){.w-app .w-row .btn,.w-lock .btn{flex:1 1 100%;justify-content:center}}
