@@ -18,7 +18,12 @@
   var turns = [], busy = false, helping = false, offered = false;
   var dots = function () { return window.ngDots && window.ngDots.ready() ? window.ngDots : null; };
 
+  // While it's being tried out, the helper only answers the signed-in owner.
   function call(body) {
+    var tk = window.ngAdmin && window.ngAdmin.token ? window.ngAdmin.token() : Promise.resolve("");
+    return tk.then(function (t) { body.token = t; return post(body); });
+  }
+  function post(body) {
     return fetch(HELPER, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (d) {
@@ -99,6 +104,16 @@
     closePop(); helping = true; send("Help me write a note to Nick.");
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && pop && !pop.hidden) closePop(); });
+
+  // Owner only for now: signed out, point to the sign-in instead of the box.
+  if (!SAMPLE && !(window.ngAdmin && window.ngAdmin.signedIn())) {
+    var gate = document.createElement("p"); gate.className = "mono ask-gate";
+    gate.appendChild(document.createTextNode("This is a test area. "));
+    var a = document.createElement("a"); a.href = "/write/"; a.textContent = "Sign in"; gate.appendChild(a);
+    gate.appendChild(document.createTextNode(" to try it."));
+    box.parentNode.insertBefore(gate, box);
+    return;
+  }
 
   // show the box once the dots are ready (or right away if they never will be)
   (function ready(tries) {

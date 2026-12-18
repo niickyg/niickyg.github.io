@@ -61,7 +61,7 @@
     });
   }
 
-  window.ngAdmin = { signedIn: function () { var s = read(); return !!(s && s.access); }, signIn: signIn, signOut: signOut, call: call };
+  window.ngAdmin = { signedIn: function () { var s = read(); return !!(s && s.access); }, signIn: signIn, signOut: signOut, call: call, token: token };
 
   // Everything below only shows for the signed-in owner.
   if (!window.ngAdmin.signedIn()) return;
@@ -74,6 +74,9 @@
     var w = document.createElement("a"); w.href = base + "write/"; w.textContent = "Write";
     if (here.indexOf("/write/") !== -1) w.setAttribute("aria-current", "page");
     tabs.appendChild(w);
+    var l = document.createElement("a"); l.href = base + "lab/"; l.textContent = "Lab";
+    if (here.indexOf("/lab/") !== -1) l.setAttribute("aria-current", "page");
+    tabs.appendChild(l);
   }
   var foot = document.getElementById("adm-foot");
   if (foot) {
