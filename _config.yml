@@ -7,7 +7,7 @@ timezone: America/Denver
 future: true
 markdown: kramdown
 permalink: /notes/:title/
-palette:                  # colours: leave empty for pine, or midnight, alpine, ember, dusk
+palette: midnight         # colours: leave empty for pine, or midnight, alpine, ember, dusk
 exclude: [README.md, .gitignore]
 defaults:
   - scope: { type: posts }
