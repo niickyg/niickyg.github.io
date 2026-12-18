@@ -45,8 +45,9 @@
     log.appendChild(wrap); log.scrollTop = log.scrollHeight;
   }
 
-  function offer() {
+  function offer(text) {
     if (offered || !pop) return;
+    var t = $("pop-t"); if (t && text) t.textContent = text;
     offered = true;
     setTimeout(function () { pop.hidden = false; requestAnimationFrame(function () { pop.classList.add("in"); }); }, 700);
   }
@@ -84,7 +85,7 @@
       line("ask-it", r.say);
       if (r.draw) drawThing(r.draw);
       if (r.draft) { helping = false; draft(r.draft); }
-      if (r.offer_email) offer();
+      if (r.offer_email) offer(r.offer_line);
     });
   }
 
