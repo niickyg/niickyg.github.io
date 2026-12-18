@@ -47,7 +47,7 @@
     else if (h < 8) text = "on his first coffee";
     else if (h < 16) text = (m === 12 || m <= 3) ? "on the mountain" : (m >= 5 && m <= 10) ? "on a golf course" : "outside somewhere";
     else if (h < 19) text = "tinkering with something";
-    else text = "building something";
+    else text = "up to something";
     return {lead: "It\u2019s " + time + where + ".", text: text};
   }
   var probEl = $("prob"), tEl = null, emEl = null;
