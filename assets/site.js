@@ -43,8 +43,8 @@
     }
     var time = ((h + 11) % 12 + 1) + ":" + (min < 10 ? "0" : "") + min + (h < 12 ? " am" : " pm");
     var text;
-    if (h < 5) text = "awake at a strange hour";
-    else if (h < 8) text = "on his first coffee";
+    if (h < 3) text = "up too late";
+    else if (h < 8) text = "sleeping";
     else if (h < 16) text = (m === 12 || m <= 3) ? "on the mountain" : (m >= 5 && m <= 10) ? "on a golf course" : "outside somewhere";
     else if (h < 19) text = "tinkering with something";
     else text = "up to something";
