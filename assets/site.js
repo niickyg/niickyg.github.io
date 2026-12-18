@@ -192,13 +192,16 @@
     function show(d, ms) {
       if (still || !N || !window.Path2D) return false;
       // the picture may stand a little taller than the name, centred on it
-      var size = Math.floor(Math.min(W, H * 1.35, oy * 2 + H)), top = Math.round((H - size) / 2 / g) * g, path;
+      var size = Math.floor(Math.min(W, H * 1.6, H + oy + 20)), top = Math.max(-oy, Math.round((H - size) / 2)), path;
       var o = document.createElement("canvas"); o.width = W; o.height = size;
       var c = o.getContext("2d");
       try { path = new Path2D(d); } catch (e) { return false; }
       c.translate((W - size) / 2, 0); c.scale(size / 100, size / 100); c.fillStyle = "#fff"; c.fill(path, "evenodd");
       var px = c.getImageData(0, 0, W, size).data, Q = [], x, y, i, k, j;
-      for (y = g >> 1; y < size; y += g) for (x = g >> 1; x < W; x += g) if (px[(y * W + x) * 4 + 3] > 128) Q.push(x + ox, y + top + oy);
+      // spread the dots as finely as their number allows, so the picture keeps its detail
+      var area = 0, s; for (i = 3; i < px.length; i += 16) if (px[i] > 128) area += 4;
+      s = Math.max(g * 0.7, Math.min(g, Math.sqrt(area / N)));
+      for (y = s / 2; y < size; y += s) for (x = s / 2; x < W; x += s) if (px[((y | 0) * W + (x | 0)) * 4 + 3] > 128) Q.push(x + ox, y + top + oy);
       var M = Q.length / 2; if (M < 40) return false;
       var off = Math.floor(Math.random() * M);
       for (i = 0; i < N; i++) { // every dot gets a place in the picture; spare dots double up

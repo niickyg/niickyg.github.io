@@ -18,7 +18,7 @@ layout: default
     <h2>Tell me what you do. I'll find where we overlap.</h2>
     <form id="talk-form" class="talk-row">
       <label class="vh" for="talk-in">What you do, in a line</label>
-      <input id="talk-in" type="text" maxlength="300" autocomplete="off" placeholder="I run a bike shop in Denver. I teach high school physics. I sell software.">
+      <input id="talk-in" type="text" maxlength="300" autocomplete="off" placeholder="What do you do? One line. Typos welcome.">
       <button class="btn" type="submit" id="talk-go">Find the overlap</button>
     </form>
     <p class="mono talk-msg" id="talk-msg" role="status"></p>
@@ -32,8 +32,5 @@ layout: default
       <div class="btns"><a class="btn" id="talk-send" href="mailto:{{ site.email }}">Send it to Nick <span aria-hidden="true">&#8599;</span></a></div>
     </div>
   </section>
-  <section class="days card rv" aria-label="Days with a post">
-    <div class="top mono"><span>{% if site.posts.size == 0 %}Nothing posted yet{% else %}{{ site.posts.size }} {% if site.posts.size == 1 %}post{% else %}posts{% endif %} so far{% endif %}{% if site.posts.size > 1 %} &middot; <a href="{{ '/notes/' | relative_url }}">all notes</a>{% endif %}</span><span>One dot per day, last 30</span></div>
-    <div class="sq" id="sq" data-days='[{% for post in site.posts %}"{{ post.date | date: "%Y-%m-%d" }}"{% unless forloop.last %},{% endunless %}{% endfor %}]'></div>
-  </section>
+
   <script src="{{ '/assets/visit.js' | relative_url }}" defer></script>
