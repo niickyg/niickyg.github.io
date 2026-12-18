@@ -34,3 +34,11 @@
 @media (hover:hover){.w-link:hover{color:var(--green);border-color:var(--green)}}
 @media (max-width:860px){.w-grid{grid-template-columns:minmax(0,1fr)}.w-log p{max-width:100%}}
 @media (max-width:560px){.w-app .w-row .btn,.w-lock .btn{flex:1 1 100%;justify-content:center}}
+.w-form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.w-pals{display:flex;flex-wrap:wrap;gap:10px}
+.w-pals button{font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--fill-2);border:1px solid var(--line-2);border-radius:999px;padding:9px 16px 9px 12px;display:inline-flex;gap:9px;align-items:center;cursor:pointer}
+.w-pals button i{width:14px;height:14px;border-radius:50%;display:block}
+.w-pals button[aria-pressed=true]{border-color:var(--green)}
+/* signed-in controls on the rest of the site */
+.adm{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 18px}
+.w-posts .acts{display:inline-flex;gap:14px;flex:none}

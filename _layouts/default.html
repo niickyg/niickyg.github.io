@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
 {% if page.css %}<link rel="stylesheet" href="{{ page.css | relative_url }}">
 {% endif %}<script>document.documentElement.className = "js";</script>
+<script src="{{ '/assets/admin.js' | relative_url }}" defer></script>
 <noscript><style>h1.vh{position:static;width:auto;height:auto;clip:auto;clip-path:none;white-space:normal;font-family:var(--display);font-weight:400;font-size:17vw;line-height:.95;text-transform:uppercase}#namebox,.hint,#dots{display:none}</style></noscript>
 </head>
 <body>
@@ -38,7 +39,7 @@
 </main>
   <footer class="mono">
     <span>This website will not track you, sell you anything, or explain everything.</span>
-    <span>nickyg.net</span>
+    <span>nickyg.net <a id="adm-foot" href="{{ '/write/' | relative_url }}" rel="nofollow">Sign in</a></span>
   </footer>
 </div>
 <div class="note mono" id="note" role="status"></div>

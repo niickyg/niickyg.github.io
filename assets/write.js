@@ -2,30 +2,25 @@
 // nothing secret lives in this file or anywhere on the site.
 (function () {
   "use strict";
-  var HELPER = "https://ozyruypvzliynmpxqaeq.supabase.co/functions/v1/write";
-  var K = { token: "ng-write-token", title: "ng-write-title", text: "ng-write-text", chat: "ng-write-chat" };
+  var A = window.ngAdmin;
+  var K = { title: "ng-write-title", text: "ng-write-text", chat: "ng-write-chat", edit: "ng-write-edit" };
+  var PALS = [["", "Pine", "#2FE083"], ["midnight", "Midnight", "#6EB4FF"], ["alpine", "Alpine", "#6FE3F0"], ["ember", "Ember", "#FF9248"], ["dusk", "Dusk", "#FF7AB8"]];
   function $(id) { return document.getElementById(id); }
   function get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
   function set(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
 
   var lock = $("w-lock"), app = $("w-app"), meter = $("w-meter");
-  if (!lock || !app) return;
-  var token = get(K.token), turns = [], busy = false, armed = false, armT = 0, saveT = 0;
+  if (!lock || !app || !A) return;
+  var editing = get(K.edit), turns = [], busy = false, armed = false, armT = 0, saveT = 0;
   try { turns = JSON.parse(get(K.chat) || "[]"); if (!Array.isArray(turns)) turns = []; } catch (e) { turns = []; }
 
   function say(el, text, kind) { el.textContent = text || ""; el.className = "mono w-msg" + (el.id === "w-setup" ? " w-setup" : "") + (kind ? " " + kind : ""); }
 
   function call(body) {
-    if (body.action !== "login") body.token = token;
-    return fetch(HELPER, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (data) {
-          if (res.status === 401 && data.signin) { signOut("Sign in again."); }
-          data.ok = res.ok; data.status = res.status;
-          if (!res.ok && !data.error) data.error = "The helper did not answer (" + res.status + ").";
-          return data;
-        });
-      }, function () { return { ok: false, status: 0, error: "Could not reach the helper. Check your connection." }; });
+    return A.call(body).then(function (d) {
+      if (d.status === 401 && d.signin) signedOut(d.error === "Sign in again." && !A.signedIn() ? "Sign in again." : d.error);
+      return d;
+    });
   }
 
   function showMeter(d) {
@@ -34,10 +29,47 @@
     meter.textContent = "$" + d.spent.toFixed(2) + " of $" + d.cap.toFixed(0) + " used this month";
   }
 
-  function signOut(msg) {
-    token = ""; set(K.token, "");
-    app.hidden = true; lock.hidden = false; meter.hidden = true;
+  function signedOut(msg) {
+    app.hidden = true; lock.hidden = false; meter.hidden = true; $("w-h1").textContent = "Sign in";
     say($("w-lock-msg"), msg || "", msg ? "bad" : "");
+  }
+
+  function setMode() {
+    $("w-mode").textContent = editing ? "Editing " + editing.replace(/^_posts\/|\.md$/g, "") : "New post";
+    $("w-cancel").hidden = !editing;
+    $("w-publish").textContent = editing ? "Save changes" : "Publish";
+  }
+
+  function startEdit(path) {
+    say($("w-pub-msg"), "Loading the post");
+    call({ action: "get", path: path }).then(function (d) {
+      if (!d.ok) { say($("w-pub-msg"), d.error, "bad"); return; }
+      editing = d.path; set(K.edit, editing);
+      $("w-title").value = d.title; $("w-text").value = d.text; saveDraft(); count(); setMode(); say($("w-pub-msg"), "");
+      $("w-text").focus();
+    });
+  }
+
+  function stopEdit() {
+    editing = ""; set(K.edit, ""); $("w-title").value = ""; $("w-text").value = ""; saveDraft(); $("w-saved").textContent = ""; count(); setMode();
+  }
+
+  function drawPals() {
+    var box = $("w-pals"), cur = document.documentElement.getAttribute("data-pal") || "";
+    box.textContent = "";
+    PALS.forEach(function (p) {
+      var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-pressed", String(p[0] === cur));
+      var dot = document.createElement("i"); dot.style.background = p[2];
+      b.appendChild(dot); b.appendChild(document.createTextNode(p[1]));
+      b.addEventListener("click", function () {
+        if (p[0]) document.documentElement.setAttribute("data-pal", p[0]); else document.documentElement.removeAttribute("data-pal");
+        drawPals(); $("w-pal-msg").textContent = "Saving";
+        call({ action: "palette", palette: p[0] }).then(function (d) {
+          $("w-pal-msg").textContent = d.ok ? (d.same ? "Already the site's colors" : "Saved. Everyone sees it in about a minute.") : d.error;
+        });
+      });
+      box.appendChild(b);
+    });
   }
 
   function bubble(role, text, wait) {
@@ -78,15 +110,23 @@
           rm.disabled = true; rm.textContent = "Taking it down";
           call({ action: "remove", path: post.path }).then(function (r) { if (r.ok) row.remove(); else { rm.disabled = false; rm.textContent = r.error; } });
         });
-        row.appendChild(name); row.appendChild(rm); box.appendChild(row);
+        var ed = document.createElement("button"); ed.type = "button"; ed.className = "w-link"; ed.textContent = "Edit";
+        ed.addEventListener("click", function () { startEdit(post.path); window.scrollTo(0, 0); });
+        var acts = document.createElement("span"); acts.className = "acts"; acts.appendChild(ed); acts.appendChild(rm);
+        row.appendChild(name); row.appendChild(acts); box.appendChild(row);
       });
     });
   }
 
   function open() {
-    lock.hidden = true; app.hidden = false;
+    lock.hidden = true; app.hidden = false; $("w-h1").textContent = "Write";
+    setMode(); drawPals();
+    var want = "";
+    try { want = new URLSearchParams(location.search).get("edit") || ""; } catch (e) {}
+    if (want) { try { history.replaceState(null, "", location.pathname); } catch (e) {} }
     $("w-title").value = get(K.title); $("w-text").value = get(K.text);
     count(); drawChat();
+    if (want && want !== editing) startEdit(want);
     call({ action: "status" }).then(function (d) {
       if (!d.ok) return;
       showMeter(d);
@@ -104,10 +144,11 @@
     e.preventDefault();
     var pass = $("w-pass"), msg = $("w-lock-msg");
     say(msg, "Checking");
-    call({ action: "login", password: pass.value }).then(function (d) {
+    A.signIn($("w-email").value.trim(), pass.value).then(function (d) {
       pass.value = "";
       if (!d.ok) { say(msg, d.error, "bad"); return; }
-      token = d.token; set(K.token, token); say(msg, ""); open();
+      // Reload so the signed-in controls appear everywhere on the page.
+      location.reload();
     });
   });
 
@@ -133,7 +174,7 @@
   });
 
   $("w-newchat").addEventListener("click", function () { turns = []; set(K.chat, ""); drawChat(); });
-  $("w-signout").addEventListener("click", function () { signOut(""); });
+  $("w-cancel").addEventListener("click", stopEdit);
 
   ["w-title", "w-text"].forEach(function (id) {
     $(id).addEventListener("input", function () {
@@ -143,19 +184,19 @@
 
   function publish(replace) {
     var btn = $("w-publish"), msg = $("w-pub-msg");
-    btn.disabled = true; btn.textContent = "Publishing";
-    call({ action: "publish", title: $("w-title").value, text: $("w-text").value, replace: replace === true }).then(function (d) {
-      btn.disabled = false; btn.textContent = "Publish"; armed = false;
+    btn.disabled = true; btn.textContent = editing ? "Saving" : "Publishing";
+    call({ action: "publish", title: $("w-title").value, text: $("w-text").value, replace: replace === true, path: editing }).then(function (d) {
+      btn.disabled = false; armed = false; setMode();
       if (d.status === 409 && d.exists) {
         say(msg, d.error + " Press Publish twice more to replace it.", "bad");
         btn.dataset.replace = "1"; return;
       }
       btn.dataset.replace = "";
       if (!d.ok) { say(msg, d.error, "bad"); return; }
-      msg.className = "mono w-msg good"; msg.textContent = "It's up. Live in about a minute at ";
+      msg.className = "mono w-msg good"; msg.textContent = (d.edited ? "Saved." : "It's up.") + " Live in about a minute at ";
       var a = document.createElement("a"); a.href = d.url; a.textContent = d.url.replace("https://", ""); msg.appendChild(a);
       if (d.note) msg.appendChild(document.createTextNode(" " + d.note));
-      $("w-title").value = ""; $("w-text").value = ""; saveDraft(); $("w-saved").textContent = ""; count();
+      stopEdit();
       showMeter(d); loadPosts();
     });
   }
@@ -163,12 +204,12 @@
   $("w-publish").addEventListener("click", function () {
     var btn = $("w-publish");
     if (!armed) {
-      armed = true; btn.textContent = "Really publish?";
-      clearTimeout(armT); armT = setTimeout(function () { armed = false; btn.textContent = "Publish"; }, 4000);
+      armed = true; btn.textContent = editing ? "Really save?" : "Really publish?";
+      clearTimeout(armT); armT = setTimeout(function () { armed = false; setMode(); }, 4000);
       return;
     }
     clearTimeout(armT); publish(btn.dataset.replace === "1");
   });
 
-  if (token) open();
+  if (A.signedIn()) open();
 })();
