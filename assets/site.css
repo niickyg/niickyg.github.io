@@ -217,19 +217,33 @@ footer{margin-top:clamp(36px,5vw,72px);display:flex;flex-wrap:wrap;justify-conte
 .adm-bar a,.adm-bar button,#adm-foot{font:inherit;font-size:13.5px;color:var(--dim);background:none;border:0;border-bottom:1px solid var(--line-2);padding:0;cursor:pointer;text-decoration:none}
 #adm-foot{margin-left:10px}
 @media (hover:hover){.adm-bar a:hover,.adm-bar button:hover,#adm-foot:hover{color:var(--green);border-color:var(--green)}}
-/* visitor features: name a thing for the dots, and "why we should talk" */
-.draw{display:flex;gap:8px;margin-top:14px;max-width:460px}
-.draw input,.talk-row input{font:inherit;font-size:15px;color:var(--ink);background:var(--fill);border:1px solid var(--line-2);border-radius:999px;padding:11px 18px;min-height:46px;flex:1 1 auto;min-width:0;width:100%}
-.draw input::placeholder,.talk-row input::placeholder{color:var(--dim)}
-.draw .btn,.talk-row .btn{cursor:pointer;font-family:inherit;flex:none}
-.draw .btn[disabled],.talk-row .btn[disabled]{opacity:.55;cursor:default}
-.draw-msg,.talk-msg{margin:8px 0 0;min-height:1.45em}
-.talk h2{font-weight:650;font-size:clamp(24px,3vw,40px);line-height:1.08;letter-spacing:-.03em;margin:10px 0 18px;max-width:22ch;text-wrap:balance}
-.talk .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
-.talk-row{display:flex;gap:8px;max-width:760px}
-.talk-out{margin-top:18px;max-width:760px}
-.talk-why{margin:0 0 16px;font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:var(--ink)}
-.talk-mail{background:var(--fill);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:16px}
-.talk-subj{margin:8px 0 6px;font-weight:650;color:var(--ink)}
-.talk-body{margin:0;white-space:pre-wrap;color:var(--soft);line-height:1.6;overflow-wrap:break-word}
-@media (max-width:600px){.talk-row,.draw{flex-wrap:wrap}.talk-row .btn,.draw .btn{flex:1 1 100%;justify-content:center}}
+/* talk to the dots: one box under the name, and the email pop-up */
+.ask{margin-top:14px;max-width:520px}
+.ask-log{max-height:13.5em;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;margin-bottom:10px}
+.ask-log:empty{display:none}
+.ask-log p{margin:0 0 6px;line-height:1.45;overflow-wrap:break-word;animation:ask-in .35s var(--ease) both}
+.ask-me{font-size:13.5px;color:var(--dim)}
+.ask-me::before{content:"you  ";white-space:pre;color:var(--line-2)}
+.ask-it{font-size:16.5px;color:var(--ink)}
+.ask-aside{color:var(--soft);font-size:14.5px}
+.ask-wait{color:var(--green);letter-spacing:.2em;animation:ask-pulse 1s ease-in-out infinite alternate}
+@keyframes ask-in{from{opacity:0;transform:translateY(4px)}}
+@keyframes ask-pulse{from{opacity:.35}}
+.draw{display:flex;gap:8px}
+.draw input,.ask-draft input,.ask-draft textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--fill);border:1px solid var(--line-2);border-radius:999px;padding:11px 18px;min-height:46px;flex:1 1 auto;min-width:0;width:100%}
+.draw input::placeholder{color:var(--dim)}
+.draw .btn,.pop .btn{cursor:pointer;font-family:inherit;flex:none}
+.draw .btn[disabled]{opacity:.55;cursor:default}
+.ask-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ask-chips[hidden]{display:none}
+.ask-draft{background:var(--fill);border:1px solid var(--line);border-radius:18px;padding:14px;margin:4px 0 8px;display:grid;gap:8px;animation:ask-in .35s var(--ease) both}
+.ask-draft input{border-radius:12px;font-weight:650}
+.ask-draft textarea{border-radius:12px;line-height:1.55;resize:vertical;min-height:9em}
+.ask-draft .btn{justify-self:start}
+.pop{position:fixed;left:50%;bottom:18px;z-index:6;width:min(440px,calc(100% - 28px));background:rgba(14,16,24,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line-2);border-radius:22px;padding:18px 18px 16px;box-shadow:0 20px 60px -20px rgba(var(--acc-rgb),.45);transform:translate(-50%,24px);opacity:0;transition:transform .45s var(--ease),opacity .45s}
+.pop.in{transform:translate(-50%,0);opacity:1}
+.pop[hidden]{display:none}
+.pop-t{margin:0 34px 14px 0;font-weight:650;font-size:19px;line-height:1.25;color:var(--ink)}
+.pop-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:var(--fill-2);color:var(--soft);font:inherit;font-size:20px;line-height:1;cursor:pointer}
+@media (max-width:600px){.draw{flex-wrap:wrap}.draw .btn{flex:1 1 100%;justify-content:center}.pop .btn{flex:1 1 100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.ask-log p,.ask-draft{animation:none}.ask-wait{animation:none}.pop{transition:none}}
