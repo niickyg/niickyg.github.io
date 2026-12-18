@@ -78,7 +78,7 @@
     var FONT = '"Anton","Haettenschweiler","Impact","Arial Narrow Bold",sans-serif';
     var STEP = 1000 / 60;
     var CW = 0, CH = 0, W = 0, H = 0, ox = 0, oy = 0, dpr = 1, g = 5, N = 0, S = 0, R = 80;
-    var P = null, ST = null, layer = null, mx = -9999, my = -9999;
+    var P = null, HN = null, ST = null, layer = null, mx = -9999, my = -9999, shaped = false, backT = 0;
     var awake = false, visible = true, queued = false, last = 0, acc = 0, sim = 0;
     var INK = "#E9EBE4";
     function ink() { try { var v = getComputedStyle(document.documentElement).getPropertyValue("--ink").replace(/\s/g, ""); if (v) INK = v; } catch (e) {} }
@@ -108,6 +108,7 @@
       N = T.length / 2;
       P = new Float32Array(N * 6); // x, y, vx, vy, home x, home y
       for (var i = 0; i < N; i++) { var k = i * 6; P[k] = P[k + 4] = T[i * 2]; P[k + 1] = P[k + 5] = T[i * 2 + 1]; }
+      HN = new Float32Array(T); shaped = false; clearTimeout(backT); // where each dot lives when it spells the name
       // the resting name, drawn once and reused every frame while nothing is pushing it
       layer = document.createElement("canvas"); layer.width = Math.ceil(W * dpr) + 2; layer.height = Math.ceil(H * dpr) + 2;
       var lc = layer.getContext("2d"), sz = g * 0.56, hf = sz / 2;
@@ -150,7 +151,7 @@
       ctx.fillStyle = INK; ctx.globalAlpha = 0.34; ctx.beginPath();
       for (i = 0; i < S; i++) { k = i * 5; s = ST[k + 4]; ctx.moveTo(ST[k] + s, ST[k + 1]); ctx.arc(ST[k], ST[k + 1], s, 0, 6.283); }
       ctx.fill(); ctx.globalAlpha = 1;
-      if (!awake) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(layer, Math.round(ox * dpr), Math.round(oy * dpr)); return; }
+      if (!awake && !shaped) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(layer, Math.round(ox * dpr), Math.round(oy * dpr)); return; }
       var sz = g * 0.56, hf = sz / 2; ctx.fillStyle = INK;
       for (i = 0; i < N; i++) { k = i * 6; ctx.fillRect(P[k] - hf, P[k + 1] - hf, sz, sz); }
     }
@@ -184,6 +185,31 @@
       for (var i = 0; i < N; i++) { var k = i * 6, dx = P[k] - cx, dy = P[k + 1] - cy, d = Math.sqrt(dx * dx + dy * dy) + 1, f = 2600 / (d + 60); P[k + 2] += dx / d * f + (Math.random() - .5) * 6; P[k + 3] += dy / d * f + (Math.random() - .5) * 6; }
       awake = true; run();
     });
+
+    // A visitor names a thing: the dots leave the name, form the picture, then come home.
+    // "d" is SVG path data in a 100 by 100 box. Returns false if there is nothing to draw.
+    function home() { if (!N || !shaped) return; for (var i = 0; i < N; i++) { var k = i * 6; P[k + 4] = HN[i * 2]; P[k + 5] = HN[i * 2 + 1]; } shaped = false; awake = true; run(); }
+    function show(d, ms) {
+      if (still || !N || !window.Path2D) return false;
+      // the picture may stand a little taller than the name, centred on it
+      var size = Math.floor(Math.min(W, H * 1.35, oy * 2 + H)), top = Math.round((H - size) / 2 / g) * g, path;
+      var o = document.createElement("canvas"); o.width = W; o.height = size;
+      var c = o.getContext("2d");
+      try { path = new Path2D(d); } catch (e) { return false; }
+      c.translate((W - size) / 2, 0); c.scale(size / 100, size / 100); c.fillStyle = "#fff"; c.fill(path, "evenodd");
+      var px = c.getImageData(0, 0, W, size).data, Q = [], x, y, i, k, j;
+      for (y = g >> 1; y < size; y += g) for (x = g >> 1; x < W; x += g) if (px[(y * W + x) * 4 + 3] > 128) Q.push(x + ox, y + top + oy);
+      var M = Q.length / 2; if (M < 40) return false;
+      var off = Math.floor(Math.random() * M);
+      for (i = 0; i < N; i++) { // every dot gets a place in the picture; spare dots double up
+        k = i * 6; j = ((i * 7919 + off) % M) * 2; P[k + 4] = Q[j]; P[k + 5] = Q[j + 1];
+        P[k + 2] += (Math.random() - .5) * 14; P[k + 3] += (Math.random() - .5) * 14;
+      }
+      shaped = true; awake = true; run();
+      clearTimeout(backT); backT = setTimeout(home, ms || 5200);
+      return true;
+    }
+    window.ngDots = { show: show, home: home, ready: function () { return !still && N > 0 && !!window.Path2D; } };
 
     // rebuild only when the header really changes size (not when a phone hides its address bar)
     var rt = 0;

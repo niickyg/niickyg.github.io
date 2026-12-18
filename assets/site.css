@@ -217,3 +217,19 @@ footer{margin-top:clamp(36px,5vw,72px);display:flex;flex-wrap:wrap;justify-conte
 .adm-bar a,.adm-bar button,#adm-foot{font:inherit;font-size:13.5px;color:var(--dim);background:none;border:0;border-bottom:1px solid var(--line-2);padding:0;cursor:pointer;text-decoration:none}
 #adm-foot{margin-left:10px}
 @media (hover:hover){.adm-bar a:hover,.adm-bar button:hover,#adm-foot:hover{color:var(--green);border-color:var(--green)}}
+/* visitor features: name a thing for the dots, and "why we should talk" */
+.draw{display:flex;gap:8px;margin-top:14px;max-width:460px}
+.draw input,.talk-row input{font:inherit;font-size:15px;color:var(--ink);background:var(--fill);border:1px solid var(--line-2);border-radius:999px;padding:11px 18px;min-height:46px;flex:1 1 auto;min-width:0;width:100%}
+.draw input::placeholder,.talk-row input::placeholder{color:var(--dim)}
+.draw .btn,.talk-row .btn{cursor:pointer;font-family:inherit;flex:none}
+.draw .btn[disabled],.talk-row .btn[disabled]{opacity:.55;cursor:default}
+.draw-msg,.talk-msg{margin:8px 0 0;min-height:1.45em}
+.talk h2{font-weight:650;font-size:clamp(24px,3vw,40px);line-height:1.08;letter-spacing:-.03em;margin:10px 0 18px;max-width:22ch;text-wrap:balance}
+.talk .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.talk-row{display:flex;gap:8px;max-width:760px}
+.talk-out{margin-top:18px;max-width:760px}
+.talk-why{margin:0 0 16px;font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:var(--ink)}
+.talk-mail{background:var(--fill);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:16px}
+.talk-subj{margin:8px 0 6px;font-weight:650;color:var(--ink)}
+.talk-body{margin:0;white-space:pre-wrap;color:var(--soft);line-height:1.6;overflow-wrap:break-word}
+@media (max-width:600px){.talk-row,.draw{flex-wrap:wrap}.talk-row .btn,.draw .btn{flex:1 1 100%;justify-content:center}}

@@ -8,7 +8,7 @@ future: true
 markdown: kramdown
 permalink: /notes/:title/
 palette: midnight         # colours: leave empty for pine, or midnight, alpine, ember, dusk
-exclude: [README.md, .gitignore]
+exclude: [README.md, .gitignore, claude-notes.md]
 defaults:
   - scope: { type: posts }
     values: { layout: post }
